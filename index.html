@@ -3,11 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Khải Thịnh | Công ty TNHH TM DV Khải Thịnh</title>
-  <meta name="description" content="Khai Thinh Trading Service Co., Ltd - Nhập khẩu và phân phối sản phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ, Indonesia vào Việt Nam từ 2008.">
+  <title>Khải Thịnh | Nhà phân phối độc quyền thực phẩm nhập khẩu cao cấp</title>
+  <meta name="description" content="Công ty TNHH TM DV Khải Thịnh — nhà phân phối độc quyền tại Việt Nam của 10 thương hiệu thực phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ, Indonesia. Hơn 70 sản phẩm chính hãng. Nhận báo giá sỉ cho siêu thị, đại lý, cửa hàng, nhà hàng.">
+  <meta name="theme-color" content="#0f766e">
+  <!-- Ảnh xem trước khi chia sẻ (Zalo, Facebook…). Đường dẫn tương đối được worker.mjs đổi thành URL tuyệt đối theo domain đang chạy. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Khải Thịnh">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="/">
+  <meta property="og:title" content="Khải Thịnh — Nhà phân phối độc quyền thực phẩm nhập khẩu cao cấp">
+  <meta property="og:description" content="Độc quyền tại Việt Nam 10 thương hiệu từ Mỹ, Anh, Canada, Ấn Độ, Indonesia. Hơn 70 sản phẩm chính hãng — nhận báo giá sỉ cho siêu thị, đại lý, cửa hàng, nhà hàng.">
+  <meta property="og:image" content="/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khải Thịnh — nhà phân phối độc quyền 10 thương hiệu thực phẩm cao cấp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Khải Thịnh — Nhà phân phối độc quyền thực phẩm nhập khẩu cao cấp">
+  <meta name="twitter:description" content="Độc quyền tại Việt Nam 10 thương hiệu từ Mỹ, Anh, Canada, Ấn Độ, Indonesia. Hơn 70 sản phẩm chính hãng.">
+  <meta name="twitter:image" content="/assets/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero-blossom.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -21,7 +39,7 @@
     <div class="container top-bar-inner">
       <div class="top-bar-left">
         <a href="tel:+84903674959" class="top-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0903 674 959</span></a>
-        <a href="mailto:khoi.nlb@khaithinh.com.vn" class="top-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span>khoi.nlb@khaithinh.com.vn</span></a>
+        <a href="mailto:khoi.nlb@khaithinh.com.vn" class="top-link top-link-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span>khoi.nlb@khaithinh.com.vn</span></a>
       </div>
       <div class="top-bar-right">
         <button class="lang-toggle" id="langToggle" aria-label="Switch language">
@@ -36,34 +54,33 @@
   <header class="site-header" id="header">
     <div class="container header-inner">
       <a href="#home" class="brand">
-        <img src="assets/logo.png" alt="Khai Thinh" class="brand-img">
+        <img src="assets/logo.png" alt="Khải Thịnh" class="brand-img" width="64" height="54">
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#home" data-vi="Trang chủ" data-en="Home">Trang chủ</a>
         <a href="#about" data-vi="Giới thiệu" data-en="About Us">Giới thiệu</a>
         <div class="nav-dd">
           <a href="#brands" class="nav-dd-toggle" data-vi="Thương hiệu" data-en="Brands">Thương hiệu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
           <div class="nav-mega">
             <div class="mega-grid">
               <div class="mega-col">
-                <div class="mega-title">Thương hiệu chính</div>
-                <a href="#brands"><img src="assets/taylor/Taylor-Brothers-Farms-logo.jpg" alt=""><span>Taylor Brothers Farms</span></a>
-                <a href="#brands"><img src="assets/justorganik/logo-2x.png" alt=""><span>Just Organik</span></a>
-                <a href="#brands"><img src="assets/royalty/logo.png" alt=""><span>Royalty</span></a>
-                <a href="#brands"><img src="assets/coolberg/logo.png" alt=""><span>Coolberg</span></a>
+                <div class="mega-title" data-vi="Thương hiệu chính" data-en="Key brands">Thương hiệu chính</div>
+                <a href="#brands"><img src="assets/taylor/Taylor-Brothers-Farms-logo.jpg" alt="" loading="lazy"><span>Taylor Brothers Farms</span></a>
+                <a href="#brands"><img src="assets/justorganik/logo-2x.png" alt="" loading="lazy"><span>Just Organik</span></a>
+                <a href="#brands"><img src="assets/royalty/logo.png" alt="" loading="lazy"><span>Royalty</span></a>
+                <a href="#brands"><img src="assets/coolberg/logo.png" alt="" loading="lazy"><span>Coolberg</span></a>
               </div>
               <div class="mega-col">
-                <div class="mega-title">Thực phẩm &amp; Đồ uống</div>
-                <a href="#brands"><img src="assets/snowfarms/logo.png" alt=""><span>Snow Farms</span></a>
-                <a href="#brands"><img src="assets/clearys/syrup-bottle.jpg" alt=""><span>Cleary's</span></a>
-                <a href="#brands"><img src="assets/catalog/briovinegars-dam-tao-huu-co-8/giam-tao-huu-co-hieu-briovinegars-organic-apple-cider-vinegar-473ml.webp" alt=""><span>Briovinegars</span></a>
-                <a href="#brands"><img src="assets/nison/logo.jpg" alt=""><span>Nison</span></a>
+                <div class="mega-title" data-vi="Thực phẩm &amp; Đồ uống" data-en="Food &amp; Beverage">Thực phẩm &amp; Đồ uống</div>
+                <a href="#brands"><img src="assets/snowfarms/logo.png" alt="" loading="lazy"><span>Snow Farms</span></a>
+                <a href="#brands"><img src="assets/clearys/syrup-bottle.jpg" alt="" loading="lazy"><span>Cleary's</span></a>
+                <a href="#brands"><img src="assets/catalog/briovinegars-dam-tao-huu-co-8/giam-tao-huu-co-hieu-briovinegars-organic-apple-cider-vinegar-473ml.webp" alt="" loading="lazy"><span>Briovinegars</span></a>
+                <a href="#brands"><img src="assets/nison/logo.jpg" alt="" loading="lazy"><span>Nison</span></a>
               </div>
               <div class="mega-col">
-                <div class="mega-title">Khác</div>
-                <a href="#brands"><img src="assets/pink.png" alt=""><span>Pik</span></a>
-                <a href="#brands"><img src="assets/brand-breeze.png" alt=""><span>English Breeze</span></a>
+                <div class="mega-title" data-vi="Khác" data-en="Others">Khác</div>
+                <a href="#brands"><img src="assets/pink.png" alt="" loading="lazy"><span>Pik</span></a>
+                <a href="#brands"><img src="assets/brand-breeze.png" alt="" loading="lazy"><span>English Breeze</span></a>
               </div>
             </div>
           </div>
@@ -75,44 +92,54 @@
       </nav>
 
       <div class="header-right">
-        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta" data-vi="Liên hệ hợp tác" data-en="Partner with us">Liên hệ hợp tác</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-    <!-- ===== HERO ===== -->
-  <section class="hero" id="home" style="background:linear-gradient(90deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.72) 65%,rgba(255,255,255,.55) 100%),url('https://www.taylorbrothersfarms.com/cdn/shop/files/AlyciaMorenoforCAPrunes-62_1512x.jpg?v=1680375028') center/cover;background-attachment:scroll">
-    <div style="max-width:1200px;margin:0 auto;padding:0 24px">
-      <div class="hero-content">
-        <div class="hero-main" style="position:relative;padding:10px 0;width:100%;max-width:920px;align-self:flex-start">
-          <p class="hero-tag"><span data-vi="Nhập khẩu &amp; Phân phối từ 2008" data-en="Import &amp; Distribution since 2008">Nhập khẩu &amp; Phân phối từ 2008</span></p>
-          <h1 class="hero-title"><small data-vi="Công ty TNHH TM DV KHẢI THỊNH" data-en="KHAI THINH Trading Service Co., Ltd">Công ty TNHH TM DV KHẢI THỊNH</small></h1>
-          <p class="hero-display">A walk to <span class="hd-hl">healthy future</span></p>
-          <p class="hero-sub" data-vi="Mang những sản phẩm cao cấp tốt cho sức khỏe từ khắp thế giới đến với người Việt." data-en="Bringing premium, healthful products from around the world to Vietnam.">Mang những sản phẩm cao cấp tốt cho sức khỏe từ khắp thế giới đến với người Việt.</p>
-          <div class="hero-actions">
-            <a href="#products" class="btn btn-primary" data-vi="Xem sản phẩm" data-en="Our Products">Xem sản phẩm</a>
-            <a href="#about" class="btn btn-ghost" data-vi="Về chúng tôi" data-en="About Us">Về chúng tôi</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat"><strong>2008</strong><span data-vi="Năm thành lập" data-en="Founded">Năm thành lập</span></div>
-            <div class="stat"><strong>10</strong><span data-vi="Thương hiệu quốc tế" data-en="International brands">Thương hiệu quốc tế</span></div>
-            <div class="stat"><strong>5</strong><span data-vi="Quốc gia nguồn hàng" data-en="Source countries">Quốc gia nguồn hàng</span></div>
-            <div class="stat"><strong>15</strong><span data-vi="Nhóm sản phẩm" data-en="Product categories">Nhóm sản phẩm</span></div>
-          </div>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-main">
+        <p class="hero-tag"><span data-vi="Nhập khẩu &amp; phân phối từ 2008" data-en="Importer &amp; distributor since 2008">Nhập khẩu &amp; phân phối từ 2008</span></p>
+        <h1 class="hero-title"><span data-vi="Thực phẩm nhập khẩu cao cấp cho bữa ăn lành mạnh hơn" data-en="Premium imported foods for healthier meals">Thực phẩm nhập khẩu cao cấp cho bữa ăn lành mạnh hơn</span></h1>
+        <p class="hero-slogan">A walk to <span>healthy future</span></p>
+        <p class="hero-sub" data-vi="Nhà phân phối độc quyền tại Việt Nam của 10 thương hiệu từ Mỹ, Anh, Canada, Ấn Độ và Indonesia — hơn 70 sản phẩm chính hãng mang sự tươi mới và đa dạng đến từng bữa ăn của người Việt." data-en="Exclusive Vietnam distributor for 10 brands from the US, UK, Canada, India and Indonesia — 70+ authentic products bringing freshness and variety to every Vietnamese meal.">Nhà phân phối độc quyền tại Việt Nam của 10 thương hiệu từ Mỹ, Anh, Canada, Ấn Độ và Indonesia — hơn 70 sản phẩm chính hãng mang sự tươi mới và đa dạng đến từng bữa ăn của người Việt.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg" data-vi="Nhận báo giá sỉ" data-en="Get wholesale pricing">Nhận báo giá sỉ</a>
+          <a href="#channels" class="btn btn-ghost btn-lg" data-vi="Mua lẻ trên Shopee · Lazada" data-en="Shop on Shopee · Lazada">Mua lẻ trên Shopee · Lazada</a>
         </div>
+        <p class="hero-note" data-vi="Báo giá sỉ dành cho siêu thị, đại lý, cửa hàng và nhà hàng." data-en="Wholesale pricing for supermarkets, distributors, stores and restaurants.">Báo giá sỉ dành cho siêu thị, đại lý, cửa hàng và nhà hàng.</p>
+        <div class="hero-stats">
+          <div class="stat"><strong>2008</strong><span data-vi="Năm thành lập" data-en="Founded">Năm thành lập</span></div>
+          <div class="stat"><strong>10</strong><span data-vi="Thương hiệu độc quyền" data-en="Exclusive brands">Thương hiệu độc quyền</span></div>
+          <div class="stat"><strong>5</strong><span data-vi="Quốc gia nguồn hàng" data-en="Source countries">Quốc gia nguồn hàng</span></div>
+          <div class="stat"><strong>70+</strong><span data-vi="Sản phẩm chính hãng" data-en="Authentic products">Sản phẩm chính hãng</span></div>
+        </div>
+      </div>
 
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-photo"><img src="assets/hero-blossom.webp" alt="" width="1400" height="931" fetchpriority="high"></div>
+        <div class="hv-badge">
+          <span class="hv-flags">🇺🇸 🇬🇧 🇨🇦 🇮🇳 🇮🇩</span>
+          <span data-vi="Độc quyền tại Việt Nam" data-en="Exclusive in Vietnam">Độc quyền tại Việt Nam</span>
+        </div>
+        <div class="hv-pack hv-pack-1"><img src="assets/catalog/taylor-trai-cay-kho-huu-co-cao-cap-usa-0/man-kho-huu-co-hieu-taylor-100-organic-prunes-250g.webp" alt="" width="400" height="400"></div>
+        <div class="hv-pack hv-pack-2"><img src="assets/catalog/just-organik-ca-loai-au-hat-bot-organic-10/hat-diem-mach-trang-huu-co-hieu-just-organik-organic-quinoa-white-500g.webp" alt="" width="400" height="400"></div>
+        <div class="hv-pack hv-pack-3"><img src="assets/catalog/coolberg-thuc-uong-khong-con-5/nuoc-vi-dau-hieu-coolberg-strawberry-330ml.webp" alt="" width="400" height="400"></div>
       </div>
     </div>
   </section>
 
-  <!-- ===== ABOUT ===== --><!-- ===== ABOUT ===== -->
+  <!-- ===== ABOUT ===== -->
   <section class="section about" id="about">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow" data-vi="Về chúng tôi" data-en="About Us">Về chúng tôi</span>
-        <h2 data-vi="Giới thiệu &amp; Lịch sử hình thành" data-en="Introduction &amp; Our History">Giới thiệu &amp; Lịch sử hình thành</h2>
+        <h2 data-vi="Hành trình từ 2008" data-en="Our journey since 2008">Hành trình từ 2008</h2>
       </div>
 
       <div class="about-layout">
@@ -122,42 +149,29 @@
             <span data-vi="Từ năm" data-en="Since">Từ năm</span>
           </div>
           <h3 data-vi="Nhà phân phối sản phẩm cao cấp tại Việt Nam" data-en="A premium product distributor in Vietnam">Nhà phân phối sản phẩm cao cấp tại Việt Nam</h3>
-          <p class="history-text" data-vi="Khải Thịnh được thành lập năm 2008, chuyên nhập khẩu và phân phối các sản phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia vào Việt Nam. Công ty do ông Nguyễn Lê Bích Khôi sáng lập, dưới sự dẫn dắt của ông Nguyễn Lê Bích Hà — người có hơn 20 năm kinh nghiệm quản lý cấp cao trong lĩnh vực phân phối tại các tập đoàn đa quốc gia." data-en="Khai Thinh was founded in 2008, focusing on importing and distributing premium products from the US, UK, Canada, India and Indonesia into Vietnam. It was founded by Mr. Nguyen Le Bich Khoi under the guidance of his brother Mr. Nguyen Le Bich Ha — a senior distribution executive with more than 20 years of experience at multinational companies in Vietnam.">Khải Thịnh được thành lập năm 2008, chuyên nhập khẩu và phân phối các sản phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia vào Việt Nam. Công ty do ông Nguyễn Lê Bích Khôi sáng lập, dưới sự dẫn dắt của ông Nguyễn Lê Bích Hà — người có hơn 20 năm kinh nghiệm quản lý cấp cao trong lĩnh vực phân phối tại các tập đoàn đa quốc gia.</p>
+          <p class="history-text" data-vi="Khải Thịnh được thành lập năm 2008, chuyên nhập khẩu và phân phối các sản phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia vào Việt Nam. Công ty do ông Nguyễn Lê Bích Khôi sáng lập, dưới sự dẫn dắt của ông Nguyễn Lê Bích Hà — người có hơn 20 năm kinh nghiệm quản lý cấp cao trong lĩnh vực phân phối tại các tập đoàn đa quốc gia." data-en="Khai Thinh was founded in 2008, specializing in importing and distributing premium products from the US, UK, Canada, India and Indonesia into Vietnam. The company was founded by Mr. Nguyen Le Bich Khoi and is led by Mr. Nguyen Le Bich Ha — who has more than 20 years of senior management experience in distribution at multinational corporations.">Khải Thịnh được thành lập năm 2008, chuyên nhập khẩu và phân phối các sản phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia vào Việt Nam. Công ty do ông Nguyễn Lê Bích Khôi sáng lập, dưới sự dẫn dắt của ông Nguyễn Lê Bích Hà — người có hơn 20 năm kinh nghiệm quản lý cấp cao trong lĩnh vực phân phối tại các tập đoàn đa quốc gia.</p>
         </div>
 
-        <div class="about-timeline">
-          <div class="tl-item">
-            <div class="tl-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg></div>
-            <div class="tl-card">
-              <span class="tl-year">2008</span>
-              <strong data-vi="Thành lập công ty" data-en="Company founded">Thành lập công ty</strong>
-              <p data-vi="Khải Thịnh bắt đầu hành trình nhập khẩu và phân phối sản phẩm cao cấp." data-en="Khai Thinh begins its journey of importing and distributing premium products.">Khải Thịnh bắt đầu hành trình nhập khẩu và phân phối sản phẩm cao cấp.</p>
+        <div class="leaders">
+          <span class="leaders-label" data-vi="Đội ngũ lãnh đạo" data-en="Leadership">Đội ngũ lãnh đạo</span>
+          <!-- Thay khối .leader-avatar bằng <img class="leader-photo" src="assets/..." alt="..."> khi có ảnh chân dung -->
+          <article class="leader-card">
+            <div class="leader-avatar" aria-hidden="true">K</div>
+            <div class="leader-info">
+              <span class="leader-role" data-vi="Nhà sáng lập" data-en="Founder">Nhà sáng lập</span>
+              <h4 data-vi="Ông Nguyễn Lê Bích Khôi" data-en="Mr. Nguyen Le Bich Khoi">Ông Nguyễn Lê Bích Khôi</h4>
+              <p data-vi="Sáng lập Khải Thịnh năm 2008 với mong muốn mang những sản phẩm cao cấp, tốt cho sức khỏe từ khắp thế giới đến với người Việt." data-en="Founded Khai Thinh in 2008 to bring premium, healthful products from around the world to Vietnamese consumers.">Sáng lập Khải Thịnh năm 2008 với mong muốn mang những sản phẩm cao cấp, tốt cho sức khỏe từ khắp thế giới đến với người Việt.</p>
             </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg></div>
-            <div class="tl-card">
-              <span class="tl-year">20+</span>
-              <strong data-vi="Năm kinh nghiệm dẫn dắt" data-en="Years of leadership experience">Năm kinh nghiệm dẫn dắt</strong>
-              <p data-vi="Đội ngũ lãnh đạo giàu kinh nghiệm quản lý cấp cao tại các tập đoàn đa quốc gia." data-en="A leadership team with senior management experience at multinational companies.">Đội ngũ lãnh đạo giàu kinh nghiệm quản lý cấp cao tại các tập đoàn đa quốc gia.</p>
+          </article>
+          <article class="leader-card">
+            <div class="leader-avatar" aria-hidden="true">H</div>
+            <div class="leader-info">
+              <span class="leader-role" data-vi="Dẫn dắt &amp; định hướng" data-en="Leadership &amp; direction">Dẫn dắt &amp; định hướng</span>
+              <h4 data-vi="Ông Nguyễn Lê Bích Hà" data-en="Mr. Nguyen Le Bich Ha">Ông Nguyễn Lê Bích Hà</h4>
+              <p data-vi="Hơn 20 năm kinh nghiệm quản lý cấp cao trong lĩnh vực phân phối tại các tập đoàn đa quốc gia." data-en="More than 20 years of senior management experience in distribution at multinational corporations.">Hơn 20 năm kinh nghiệm quản lý cấp cao trong lĩnh vực phân phối tại các tập đoàn đa quốc gia.</p>
             </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg></div>
-            <div class="tl-card">
-              <span class="tl-year">5</span>
-              <strong data-vi="Quốc gia nguồn hàng" data-en="Source countries">Quốc gia nguồn hàng</strong>
-              <p data-vi="Sản phẩm chính hãng nhập khẩu từ Mỹ, Anh, Canada, Ấn Độ và Indonesia." data-en="Authentic products imported from the US, UK, Canada, India and Indonesia.">Sản phẩm chính hãng nhập khẩu từ Mỹ, Anh, Canada, Ấn Độ và Indonesia.</p>
-            </div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg></div>
-            <div class="tl-card">
-              <span class="tl-year">10</span>
-              <strong data-vi="Thương hiệu quốc tế nổi bật" data-en="Renowned international brands">Thương hiệu quốc tế nổi bật</strong>
-              <p data-vi="Danh mục thương hiệu đa dạng, hiện diện trên Shopee và Lazada." data-en="A diverse brand portfolio available on Shopee and Lazada.">Danh mục thương hiệu đa dạng, hiện diện trên Shopee và Lazada.</p>
-            </div>
-          </div>
+            <div class="leader-stat"><strong>20+</strong><span data-vi="năm" data-en="years">năm</span></div>
+          </article>
         </div>
       </div>
 
@@ -167,15 +181,24 @@
             <span class="mv-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
             <h3 data-vi="Sứ mệnh" data-en="Our Mission">Sứ mệnh</h3>
           </div>
-          <p data-vi="Chúng tôi đảm bảo mọi bữa ăn của người tiêu dùng trở nên lành mạnh và ngon miệng hơn với sự tươi mới và đa dạng của các sản phẩm chúng tôi cung cấp." data-en="We ensure that all meals of our consumers are much healthier and tastier with the freshness and diversity of our products.">Chúng tôi đảm bảo mọi bữa ăn của người tiêu dùng trở nên lành mạnh và ngon miệng hơn với sự tươi mới và đa dạng của các sản phẩm chúng tôi cung cấp.</p>
+          <p data-vi="Chúng tôi đảm bảo mọi bữa ăn của người tiêu dùng trở nên lành mạnh và ngon miệng hơn với sự tươi mới và đa dạng của các sản phẩm chúng tôi cung cấp." data-en="We ensure every meal our consumers enjoy is healthier and tastier, thanks to the freshness and variety of the products we provide.">Chúng tôi đảm bảo mọi bữa ăn của người tiêu dùng trở nên lành mạnh và ngon miệng hơn với sự tươi mới và đa dạng của các sản phẩm chúng tôi cung cấp.</p>
         </article>
         <article class="mv-card">
           <div class="mv-top">
             <span class="mv-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v6m0 6v6M1 12h6m6 0h6"></path></svg></span>
             <h3 data-vi="Tầm nhìn" data-en="Our Vision">Tầm nhìn</h3>
           </div>
-          <p data-vi="Chúng tôi phấn đấu trở thành đơn vị chủ chốt tại Việt Nam trong lĩnh vực phân phối các sản phẩm cao cấp — được công nhận là nhà phân phối đáng tin cậy nhất, mang lại giá trị khác biệt cho khách hàng." data-en="We strive to be a key player in Vietnam in the field of distributing premium products — recognized as one of the most reliable distributors, building different value by offering our customers the highest quality products from the most reputable countries in the world.">Chúng tôi phấn đấu trở thành đơn vị chủ chốt tại Việt Nam trong lĩnh vực phân phối các sản phẩm cao cấp — được công nhận là nhà phân phối đáng tin cậy nhất, mang lại giá trị khác biệt cho khách hàng.</p>
+          <p data-vi="Chúng tôi phấn đấu trở thành đơn vị chủ chốt tại Việt Nam trong lĩnh vực phân phối các sản phẩm cao cấp — được công nhận là nhà phân phối đáng tin cậy nhất, mang lại giá trị khác biệt cho khách hàng." data-en="We strive to become a key player in premium product distribution in Vietnam — recognized as the most trusted distributor, delivering distinctive value to our customers.">Chúng tôi phấn đấu trở thành đơn vị chủ chốt tại Việt Nam trong lĩnh vực phân phối các sản phẩm cao cấp — được công nhận là nhà phân phối đáng tin cậy nhất, mang lại giá trị khác biệt cho khách hàng.</p>
         </article>
+      </div>
+
+      <div class="values">
+        <span class="values-label" data-vi="Giá trị cốt lõi" data-en="Core values">Giá trị cốt lõi</span>
+        <span class="value-chip" data-vi="Lành mạnh" data-en="Healthy">Lành mạnh</span>
+        <span class="value-chip" data-vi="Ngon miệng" data-en="Delicious">Ngon miệng</span>
+        <span class="value-chip" data-vi="Tươi mới &amp; đa dạng" data-en="Fresh &amp; diverse">Tươi mới &amp; đa dạng</span>
+        <span class="value-chip" data-vi="Đáng tin cậy" data-en="Trustworthy">Đáng tin cậy</span>
+        <span class="value-chip" data-vi="Giá trị khác biệt" data-en="Distinctive value">Giá trị khác biệt</span>
       </div>
 
       <div class="origin-strip">
@@ -189,164 +212,276 @@
     </div>
   </section>
 
+  <!-- ===== WHY CHOOSE ===== -->
+  <section class="section why" id="why">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-vi="Dành cho đối tác" data-en="For partners">Dành cho đối tác</span>
+        <h2 data-vi="Vì sao chọn Khải Thịnh?" data-en="Why partner with Khai Thinh?">Vì sao chọn Khải Thịnh?</h2>
+        <p class="section-sub" data-vi="Một đầu mối tin cậy cho siêu thị, đại lý, cửa hàng và nhà hàng kinh doanh thực phẩm nhập khẩu cao cấp." data-en="One reliable source for supermarkets, distributors, stores and restaurants selling premium imported food.">Một đầu mối tin cậy cho siêu thị, đại lý, cửa hàng và nhà hàng kinh doanh thực phẩm nhập khẩu cao cấp.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card">
+          <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3 data-vi="Độc quyền 10 thương hiệu quốc tế" data-en="Exclusive rights to 10 international brands">Độc quyền 10 thương hiệu quốc tế</h3>
+          <p data-vi="Nhà phân phối độc quyền tại Việt Nam — hàng chính hãng, nguồn gốc rõ ràng từ Mỹ, Anh, Canada, Ấn Độ và Indonesia." data-en="Exclusive Vietnam distributor — authentic products with clear origin from the US, UK, Canada, India and Indonesia.">Nhà phân phối độc quyền tại Việt Nam — hàng chính hãng, nguồn gốc rõ ràng từ Mỹ, Anh, Canada, Ấn Độ và Indonesia.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span>
+          <h3 data-vi="Gần 20 năm kinh nghiệm" data-en="Nearly 20 years of experience">Gần 20 năm kinh nghiệm</h3>
+          <p data-vi="Hoạt động từ 2008, dẫn dắt bởi đội ngũ có hơn 20 năm quản lý phân phối tại các tập đoàn đa quốc gia." data-en="Operating since 2008, led by a team with 20+ years of distribution management at multinational corporations.">Hoạt động từ 2008, dẫn dắt bởi đội ngũ có hơn 20 năm quản lý phân phối tại các tập đoàn đa quốc gia.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+          <h3 data-vi="Một đầu mối, đủ ngành hàng" data-en="One source, many categories">Một đầu mối, đủ ngành hàng</h3>
+          <p data-vi="Hơn 70 sản phẩm thuộc 6 nhóm: trái cây khô, hữu cơ, bánh, đồ uống, gia vị và chăm sóc gia đình." data-en="70+ products across 6 categories: dried fruit, organic, bakery, drinks, pantry and home care.">Hơn 70 sản phẩm thuộc 6 nhóm: trái cây khô, hữu cơ, bánh, đồ uống, gia vị và chăm sóc gia đình.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39A2 2 0 0 0 9.66 17h8.66a2 2 0 0 0 1.97-1.61L23 6H6"/></svg></span>
+          <h3 data-vi="Đa kênh phân phối" data-en="Multi-channel presence">Đa kênh phân phối</h3>
+          <p data-vi="Có mặt trên Shopee Mall, LazMall cùng kênh bán buôn và bán lẻ trên toàn quốc." data-en="Available on Shopee Mall, LazMall and through wholesale and retail channels nationwide.">Có mặt trên Shopee Mall, LazMall cùng kênh bán buôn và bán lẻ trên toàn quốc.</p>
+        </article>
+      </div>
+
+      <div class="why-cta">
+        <a href="#contact" class="btn btn-primary btn-lg" data-vi="Nhận báo giá sỉ" data-en="Get wholesale pricing">Nhận báo giá sỉ</a>
+        <span class="why-cta-alt"><span data-vi="hoặc gọi" data-en="or call">hoặc gọi</span> <a href="tel:+84903674959">0903 674 959</a></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RETAIL: CÓ MẶT TRÊN KỆ SIÊU THỊ ===== -->
+  <section class="section retail" id="retail">
+    <div class="container retail-grid">
+      <div class="retail-text">
+        <span class="eyebrow" data-vi="Hiện diện thực tế" data-en="In stores">Hiện diện thực tế</span>
+        <h2 data-vi="Có mặt trên kệ siêu thị" data-en="On supermarket shelves">Có mặt trên kệ siêu thị</h2>
+        <p class="retail-sub" data-vi="Sản phẩm do Khải Thịnh phân phối được trưng bày tại siêu thị và cửa hàng — từ kệ hàng thông thường đến quầy trưng bày riêng cho từng thương hiệu." data-en="Products distributed by Khai Thinh are on display in supermarkets and stores — from regular shelves to dedicated brand stands.">Sản phẩm do Khải Thịnh phân phối được trưng bày tại siêu thị và cửa hàng — từ kệ hàng thông thường đến quầy trưng bày riêng cho từng thương hiệu.</p>
+        <ul class="retail-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-vi="Kệ hàng tại hệ thống siêu thị" data-en="Shelf placement in supermarkets">Kệ hàng tại hệ thống siêu thị</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-vi="Quầy trưng bày riêng theo thương hiệu" data-en="Dedicated brand display stands">Quầy trưng bày riêng theo thương hiệu</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-vi="Chương trình khuyến mại tại điểm bán" data-en="In-store promotions">Chương trình khuyến mại tại điểm bán</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-vi="Song song với Shopee Mall và LazMall" data-en="Alongside Shopee Mall and LazMall">Song song với Shopee Mall và LazMall</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-lg" data-vi="Đưa sản phẩm về cửa hàng của bạn" data-en="Stock our products in your store">Đưa sản phẩm về cửa hàng của bạn</a>
+      </div>
+      <div class="retail-gallery">
+        <figure class="rg-wide">
+          <img src="assets/retail/shelf-hanoi.webp" alt="Kệ trái cây khô Taylor tại siêu thị ở Vạn Phúc, Hà Nội" width="928" height="320" loading="lazy">
+          <figcaption data-vi="Kệ hàng tại siêu thị ở Vạn Phúc, Hà Nội" data-en="Supermarket shelf in Van Phuc, Hanoi">Kệ hàng tại siêu thị ở Vạn Phúc, Hà Nội</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/retail/shelf-dried-fruit.webp" alt="Kệ mận khô và việt quất khô Taylor" width="341" height="472" loading="lazy">
+          <figcaption data-vi="Kệ trái cây khô Taylor" data-en="Taylor dried fruit shelf">Kệ trái cây khô Taylor</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/retail/display-taylor.webp" alt="Quầy trưng bày riêng sản phẩm Taylor kèm khuyến mại" width="468" height="764" loading="lazy">
+          <figcaption data-vi="Quầy trưng bày riêng Taylor" data-en="Dedicated Taylor display">Quầy trưng bày riêng Taylor</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== BRANDS ===== -->
   <section class="section brands" id="brands">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow" data-vi="Đối tác" data-en="Partners">Đối tác</span>
-        <h2 data-vi="Thương hiệu chúng tôi phân phối" data-en="Trusted Brands We Distribute">Thương hiệu chúng tôi phân phối</h2>
-        <p class="section-sub" data-vi="Nhà phân phối chính thức của nhiều thương hiệu nổi tiếng tại Việt Nam." data-en="Official distributor for numerous renowned brands in Vietnam.">Nhà phân phối chính thức của nhiều thương hiệu nổi tiếng tại Việt Nam.</p>
+        <span class="eyebrow" data-vi="Độc quyền tại Việt Nam" data-en="Exclusive in Vietnam">Độc quyền tại Việt Nam</span>
+        <h2 data-vi="10 thương hiệu độc quyền" data-en="10 exclusive brands">10 thương hiệu độc quyền</h2>
+        <p class="section-sub" data-vi="Khải Thịnh là nhà phân phối độc quyền tại Việt Nam của các thương hiệu quốc tế dưới đây." data-en="Khai Thinh is the exclusive distributor in Vietnam for the international brands below.">Khải Thịnh là nhà phân phối độc quyền tại Việt Nam của các thương hiệu quốc tế dưới đây.</p>
       </div>
 
+      <!-- Câu chuyện thương hiệu: nội dung lấy từ thông tin in trên bao bì -->
+      <div class="stories">
+        <article class="story-card">
+          <div class="story-img is-photo"><img src="assets/stories/taylor.webp" alt="Mận khô Taylor" width="720" height="480" loading="lazy"></div>
+          <div class="story-body">
+            <span class="story-origin">🇺🇸 <span data-vi="California, Mỹ" data-en="California, USA">California, Mỹ</span></span>
+            <span class="story-brand">Taylor Brothers Farms</span>
+            <h3 data-vi="100 năm truyền thống canh tác gia đình" data-en="100 years of family farming">100 năm truyền thống canh tác gia đình</h3>
+            <p data-vi="Mận khô, vả khô và nước ép mận từ vùng nông trại California — nhiều dòng sản phẩm đạt chứng nhận USDA Organic." data-en="Prunes, dried figs and prune juice from California farmland — with several USDA Organic certified lines.">Mận khô, vả khô và nước ép mận từ vùng nông trại California — nhiều dòng sản phẩm đạt chứng nhận USDA Organic.</p>
+            <div class="story-tags"><span>USDA Organic</span><span>Made in California</span></div>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-img"><img src="assets/stories/just-organik.webp" alt="Đậu đỏ hữu cơ Just Organik" width="600" height="600" loading="lazy"></div>
+          <div class="story-body">
+            <span class="story-origin">🇮🇳 <span data-vi="Ấn Độ" data-en="India">Ấn Độ</span></span>
+            <span class="story-brand">Just Organik</span>
+            <h3 data-vi="Tinh khiết từ vùng Himalaya" data-en="Himalayan purity">Tinh khiết từ vùng Himalaya</h3>
+            <p data-vi="Ngũ cốc, đậu, bột và gia vị hữu cơ với cam kết “Serving Himalayan Purity with Authenticity” — đạt USDA Organic và Non-GMO Project Verified." data-en="Organic grains, pulses, flours and spices built on the promise “Serving Himalayan Purity with Authenticity” — USDA Organic and Non-GMO Project Verified.">Ngũ cốc, đậu, bột và gia vị hữu cơ với cam kết “Serving Himalayan Purity with Authenticity” — đạt USDA Organic và Non-GMO Project Verified.</p>
+            <div class="story-tags"><span>USDA Organic</span><span>Non-GMO</span></div>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-img"><img src="assets/stories/royalty.webp" alt="Bia gừng không đường Royalty" width="600" height="600" loading="lazy"></div>
+          <div class="story-body">
+            <span class="story-origin">🇬🇧 <span data-vi="Vương quốc Anh" data-en="United Kingdom">Vương quốc Anh</span></span>
+            <span class="story-brand">Royalty</span>
+            <h3 data-vi="Giải thưởng Nữ hoàng Anh 2011–2013" data-en="Queen's Awards 2011–2013">Giải thưởng Nữ hoàng Anh 2011–2013</h3>
+            <p data-vi="Thương hiệu Anh “Taste of Distinction” — bao bì in biểu tượng The Queen's Awards for Enterprise (International Trade) các năm 2011, 2012 và 2013." data-en="The British “Taste of Distinction” brand — its packs carry The Queen's Awards for Enterprise (International Trade) emblems for 2011, 2012 and 2013.">Thương hiệu Anh “Taste of Distinction” — bao bì in biểu tượng The Queen's Awards for Enterprise (International Trade) các năm 2011, 2012 và 2013.</p>
+            <div class="story-tags"><span>Taste of Distinction</span><span data-vi="Bia gừng không đường, không cồn" data-en="Sugar-free, non-alcoholic ginger beer">Bia gừng không đường, không cồn</span></div>
+          </div>
+        </article>
+        <article class="story-card">
+          <div class="story-img"><img src="assets/stories/clearys.webp" alt="Siro lá phong nguyên chất Cleary's" width="600" height="600" loading="lazy"></div>
+          <div class="story-body">
+            <span class="story-origin">🇨🇦 <span>Canada</span></span>
+            <span class="story-brand">Cleary's</span>
+            <h3 data-vi="Siro lá phong Canada Grade A" data-en="Canada Grade A maple syrup">Siro lá phong Canada Grade A</h3>
+            <p data-vi="Siro lá phong nguyên chất (Pure Maple Syrup), phân hạng Canada Grade A, màu Amber vị đậm đà — hợp với pancake, làm bánh và pha đồ uống." data-en="Pure maple syrup, Canada Grade A, Amber with a rich taste — perfect for pancakes, baking and drinks.">Siro lá phong nguyên chất (Pure Maple Syrup), phân hạng Canada Grade A, màu Amber vị đậm đà — hợp với pancake, làm bánh và pha đồ uống.</p>
+            <div class="story-tags"><span>Pure Maple Syrup</span><span>Canada Grade A</span></div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="brand-grid-head" data-vi="Toàn bộ thương hiệu độc quyền" data-en="All exclusive brands">Toàn bộ thương hiệu độc quyền</h3>
       <div class="brand-grid">
         <div class="brand-card taylor">
-          <div class="brand-logo-img"><img src="assets/taylor/Taylor-Brothers-Farms-logo.jpg" alt="Taylor Brothers Farms"></div>
+          <div class="brand-logo-img"><img src="assets/taylor/Taylor-Brothers-Farms-logo.jpg" alt="Taylor Brothers Farms" loading="lazy"></div>
           <p data-vi="Mận khô, trái cây khô &amp; nước ép — California, Mỹ" data-en="Prunes, dried fruits &amp; juices — California, USA">Mận khô, trái cây khô &amp; nước ép — California, Mỹ</p>
         </div>
         <div class="brand-card justorganik">
-          <div class="brand-logo-img"><img src="assets/justorganik/logo-2x.png" alt="Just Organik"></div>
+          <div class="brand-logo-img"><img src="assets/justorganik/logo-2x.png" alt="Just Organik" loading="lazy"></div>
           <p data-vi="Đậu, hạt, gia vị hữu cơ — Ấn Độ" data-en="Organic pulses, seeds &amp; spices — India">Đậu, hạt, gia vị hữu cơ — Ấn Độ</p>
         </div>
         <div class="brand-card royalty">
-          <div class="brand-logo-img"><img src="assets/royalty/logo.png" alt="Royalty"></div>
+          <div class="brand-logo-img"><img src="assets/royalty/logo.png" alt="Royalty" loading="lazy"></div>
           <p data-vi="Bánh quy, nước gừng, cá mòi — Vương quốc Anh" data-en="Biscuits, ginger beer, sardines — United Kingdom">Bánh quy, nước gừng, cá mòi — Vương quốc Anh</p>
         </div>
         <div class="brand-card coolberg">
-          <div class="brand-logo-img"><img src="assets/coolberg/logo.png" alt="Coolberg"></div>
+          <div class="brand-logo-img"><img src="assets/coolberg/logo.png" alt="Coolberg" loading="lazy"></div>
           <p data-vi="Bia không cồn — Ấn Độ" data-en="Non-alcoholic beer — India">Bia không cồn — Ấn Độ</p>
         </div>
         <div class="brand-card snow">
-          <div class="brand-logo-img"><img src="assets/snowfarms/logo.png" alt="Snow Farms"></div>
+          <div class="brand-logo-img"><img src="assets/snowfarms/logo.png" alt="Snow Farms" loading="lazy"></div>
           <p data-vi="Trái cây khô chất lượng cao" data-en="Premium dried fruits">Trái cây khô chất lượng cao</p>
         </div>
         <div class="brand-card pik">
-          <div class="brand-logo-img"><img src="assets/pink.png" alt="Pik"></div>
+          <div class="brand-logo-img"><img src="assets/pink.png" alt="Pik" loading="lazy"></div>
           <p data-vi="Bột làm bánh, men khô hoạt tính &amp; bột nở" data-en="Baking mixes, active dry yeast &amp; baking powder">Bột làm bánh, men khô hoạt tính &amp; bột nở</p>
         </div>
         <div class="brand-card clearys">
-          <div class="brand-logo-img"><img src="assets/clearys/syrup-bottle.jpg" alt="Cleary's"></div>
+          <div class="brand-logo-img"><img src="assets/clearys/syrup-bottle.jpg" alt="Cleary's" loading="lazy"></div>
           <p data-vi="Sản phẩm lá phong &amp; thực phẩm nhập khẩu cao cấp — Canada" data-en="Maple products &amp; premium imported foods — Canada">Sản phẩm lá phong &amp; thực phẩm nhập khẩu cao cấp — Canada</p>
         </div>
         <div class="brand-card nison">
-          <div class="brand-logo-img"><img src="assets/nison/logo.jpg" alt="Nison"></div>
+          <div class="brand-logo-img"><img src="assets/nison/logo.jpg" alt="Nison" loading="lazy"></div>
           <p data-vi="Cá mòi đóng hộp cao cấp" data-en="Premium canned sardines">Cá mòi đóng hộp cao cấp</p>
         </div>
         <div class="brand-card breeze">
-          <div class="brand-logo-img"><img src="assets/brand-breeze.png" alt="English Breeze"></div>
+          <div class="brand-logo-img"><img src="assets/brand-breeze.png" alt="English Breeze" loading="lazy"></div>
           <p data-vi="Nước rửa tay tinh dầu thơm — Vương quốc Anh" data-en="Scented hand washes — United Kingdom">Nước rửa tay tinh dầu thơm — Vương quốc Anh</p>
         </div>
         <div class="brand-card briovinegars">
-          <div class="brand-logo-img"><img src="assets/catalog/briovinegars-dam-tao-huu-co-8/giam-tao-huu-co-hieu-briovinegars-organic-apple-cider-vinegar-473ml.webp" alt="Briovinegars"></div>
+          <div class="brand-logo-img"><img src="assets/catalog/briovinegars-dam-tao-huu-co-8/giam-tao-huu-co-hieu-briovinegars-organic-apple-cider-vinegar-473ml.webp" alt="Briovinegars" loading="lazy"></div>
           <p data-vi="Dấm táo hữu cơ 100% nguyên chất — Ấn Độ" data-en="100% organic apple cider vinegar — India">Dấm táo hữu cơ 100% nguyên chất — Ấn Độ</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== PRODUCTS ===== -->
+  <!-- ===== PRODUCTS: 6 NHÓM ===== -->
   <section class="section products" id="products">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow" data-vi="Danh mục" data-en="Categories">Danh mục</span>
-        <h2 data-vi="Sản phẩm của chúng tôi" data-en="Our Products">Sản phẩm của chúng tôi</h2>
-        <p class="section-sub" data-vi="Ăn vặt thả ga, không lo tăng cân — nhập khẩu chính hãng, 100% tự nhiên, dinh dưỡng." data-en="Snack freely without worry — official imports, 100% natural, nutritious.">Ăn vặt thả ga, không lo tăng cân — nhập khẩu chính hãng, 100% tự nhiên, dinh dưỡng.</p>
+        <h2 data-vi="6 nhóm sản phẩm chủ lực" data-en="6 core product categories">6 nhóm sản phẩm chủ lực</h2>
+        <p class="section-sub" data-vi="Hơn 70 sản phẩm nhập khẩu chính hãng, sắp xếp theo nhu cầu sử dụng." data-en="70+ authentic imported products, organized by need.">Hơn 70 sản phẩm nhập khẩu chính hãng, sắp xếp theo nhu cầu sử dụng.</p>
       </div>
 
-      <div class="product-grid">
-        <article class="product-card" id="product-00">
-          <div class="product-img"><img src="assets/catalog/taylor-trai-cay-kho-huu-co-cao-cap-usa-0/man-kho-huu-co-hieu-taylor-100-organic-prunes-250g.webp" alt="TAYLOR - TRÁI CÂY KHÔ HỮU CƠ CAO CẤP"></div>
-          <h3 data-vi="TAYLOR - TRÁI CÂY KHÔ HỮU CƠ CAO CẤP" data-en="Premium Organic Dried Fruits">TAYLOR - TRÁI CÂY KHÔ HỮU CƠ CAO CẤP</h3>
-          <p data-vi="Trái cây khô hữu cơ: mận khô hữu cơ 250g, mận khô, trái vả khô — Taylor (Mỹ)." data-en="Organic dried fruits: organic prunes 250g, prunes, dried figs — Taylor (USA).">Trái cây khô hữu cơ: mận khô hữu cơ 250g, mận khô, trái vả khô — Taylor (Mỹ).</p>
-          <a class="product-link" href="catalogue.html#taylor-trai-cay-kho-cao-cap" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
+      <div class="need-grid">
+        <article class="need-card">
+          <div class="need-img"><img src="assets/catalog/taylor-trai-cay-kho-huu-co-cao-cap-usa-0/man-kho-huu-co-hieu-taylor-100-organic-prunes-250g.webp" alt="Mận khô hữu cơ Taylor" width="400" height="400" loading="lazy"></div>
+          <div class="need-body">
+            <div class="need-meta"><span class="need-num">01</span><span class="need-count"><b>9</b> <span data-vi="sản phẩm" data-en="products">sản phẩm</span></span></div>
+            <h3 data-vi="Trái cây khô &amp; nước ép" data-en="Dried fruits &amp; juices">Trái cây khô &amp; nước ép</h3>
+            <p data-vi="Mận khô, vả khô, anh đào khô, việt quất, nam việt quất và nước ép mận Taylor." data-en="Prunes, dried figs, bing cherries, blueberries, cranberries and Taylor prune juice.">Mận khô, vả khô, anh đào khô, việt quất, nam việt quất và nước ép mận Taylor.</p>
+            <div class="need-brands">
+              <a href="catalogue.html#taylor-trai-cay-kho-cao-cap" target="_blank" rel="noopener">Taylor</a>
+              <a href="catalogue.html#snow-farms-trai-cay-kho-cao-cap-2" target="_blank" rel="noopener">Snow Farms</a>
+            </div>
+            <a class="need-link" href="catalogue.html#taylor-trai-cay-kho-cao-cap" target="_blank" rel="noopener"><span data-vi="Xem trong catalogue" data-en="View in catalogue">Xem trong catalogue</span> →</a>
+          </div>
         </article>
-        <article class="product-card" id="product-01">
-          <div class="product-img"><img src="assets/catalog/snow-farms-trai-cay-kho-cao-cap-2/trai-viet-quat-kho-tu-nhien-hieu-snow-farms-120g.webp" alt="SNOW FARMS - TRÁI CÂY KHÔ CAO CẤP"></div>
-          <h3 data-vi="SNOW FARMS - TRÁI CÂY KHÔ CAO CẤP" data-en="Dried Berries">SNOW FARMS - TRÁI CÂY KHÔ CAO CẤP</h3>
-          <p data-vi="Việt quất khô, nam việt quất khô tự nhiên từ Snow Farms (Canada)." data-en="Naturally dried blueberries and cranberries from Snow Farms (Canada).">Việt quất khô, nam việt quất khô tự nhiên từ Snow Farms (Canada).</p>
-          <a class="product-link" href="catalogue.html#snow-farms-trai-cay-kho-cao-cap-2" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
+
+        <article class="need-card">
+          <div class="need-img"><img src="assets/catalog/just-organik-ca-loai-au-hat-bot-organic-10/hat-diem-mach-trang-huu-co-hieu-just-organik-organic-quinoa-white-500g.webp" alt="Hạt diêm mạch hữu cơ Just Organik" width="400" height="400" loading="lazy"></div>
+          <div class="need-body">
+            <div class="need-meta"><span class="need-num">02</span><span class="need-count"><b>24</b> <span data-vi="sản phẩm" data-en="products">sản phẩm</span></span></div>
+            <h3 data-vi="Ngũ cốc, đậu &amp; bột hữu cơ" data-en="Organic grains, pulses &amp; flours">Ngũ cốc, đậu &amp; bột hữu cơ</h3>
+            <p data-vi="Quinoa, kiều mạch, kê, yến mạch, đậu gà, đậu lăng và bột làm bánh hữu cơ Just Organik." data-en="Just Organik quinoa, buckwheat, millet, oats, chickpeas, lentils and organic flours.">Quinoa, kiều mạch, kê, yến mạch, đậu gà, đậu lăng và bột làm bánh hữu cơ Just Organik.</p>
+            <div class="need-brands">
+              <a href="catalogue.html#just-organik-ca-loai-au-hat-bot-organic-10" target="_blank" rel="noopener" data-vi="Hạt &amp; ngũ cốc" data-en="Grains &amp; seeds">Hạt &amp; ngũ cốc</a>
+              <a href="catalogue.html#pulses-lentils-au-huu-co-11" target="_blank" rel="noopener" data-vi="Các loại đậu" data-en="Pulses &amp; lentils">Các loại đậu</a>
+              <a href="catalogue.html#flours-bot-lam-banh-huu-co-12" target="_blank" rel="noopener" data-vi="Bột hữu cơ" data-en="Flours">Bột hữu cơ</a>
+            </div>
+            <a class="need-link" href="catalogue.html#just-organik-ca-loai-au-hat-bot-organic-10" target="_blank" rel="noopener"><span data-vi="Xem trong catalogue" data-en="View in catalogue">Xem trong catalogue</span> →</a>
+          </div>
         </article>
-        <article class="product-card" id="product-02">
-          <div class="product-img"><img src="assets/catalog/taylor-nuoc-ep-trai-cay-cao-cap-3/nuoc-ep-man-huu-co-hieu-taylor-100-organic-prune-juice-946ml.webp" alt="TAYLOR - NƯỚC ÉP MẬN CAO CẤP"></div>
-          <h3 data-vi="TAYLOR - NƯỚC ÉP MẬN CAO CẤP" data-en="Prune Juice">TAYLOR - NƯỚC ÉP MẬN CAO CẤP</h3>
-          <p data-vi="Nước ép mận nguyên chất 946ml, nước ép mận hữu cơ 100% — Taylor (Mỹ)." data-en="Pure prune juice 946ml and 100% organic prune juice — Taylor (USA).">Nước ép mận nguyên chất 946ml, nước ép mận hữu cơ 100% — Taylor (Mỹ).</p>
-          <a class="product-link" href="catalogue.html#taylor-nuoc-ep-trai-cay-cao-cap-3" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
+
+        <article class="need-card">
+          <div class="need-img"><img src="assets/catalog/royalty-banh-an-kieng-banh-yen-mach-banh-tra-banh-gung-4/banh-quy-hieu-royalty-digestives-400g.webp" alt="Bánh quy Royalty Digestives" width="400" height="400" loading="lazy"></div>
+          <div class="need-body">
+            <div class="need-meta"><span class="need-num">03</span><span class="need-count"><b>14</b> <span data-vi="sản phẩm" data-en="products">sản phẩm</span></span></div>
+            <h3 data-vi="Bánh quy &amp; nguyên liệu làm bánh" data-en="Biscuits &amp; baking">Bánh quy &amp; nguyên liệu làm bánh</h3>
+            <p data-vi="Bánh quy Digestives, Oaties, Ginger Nuts; bột pancake, cake mix, men khô, bột nở và bột ca cao." data-en="Digestives, Oaties and Ginger Nuts biscuits; pancake and cake mixes, dry yeast, baking powder and cocoa.">Bánh quy Digestives, Oaties, Ginger Nuts; bột pancake, cake mix, men khô, bột nở và bột ca cao.</p>
+            <div class="need-brands">
+              <a href="catalogue.html#royalty-banh-an-kieng-banh-yen-mach-banh-tra-banh-gung-4" target="_blank" rel="noopener">Royalty</a>
+              <a href="catalogue.html#pik-bot-lam-banh-7" target="_blank" rel="noopener">Pik</a>
+            </div>
+            <a class="need-link" href="catalogue.html#royalty-banh-an-kieng-banh-yen-mach-banh-tra-banh-gung-4" target="_blank" rel="noopener"><span data-vi="Xem trong catalogue" data-en="View in catalogue">Xem trong catalogue</span> →</a>
+          </div>
         </article>
-        <article class="product-card" id="product-03">
-          <div class="product-img"><img src="assets/catalog/royalty-banh-an-kieng-banh-yen-mach-banh-tra-banh-gung-4/banh-quy-hieu-royalty-digestives-400g.webp" alt="ROYALTY - BÁNH ĂN KIÊNG - BÁNH YẾN MẠCH - BÁNH GỪNG"></div>
-          <h3 data-vi="ROYALTY - BÁNH ĂN KIÊNG - BÁNH YẾN MẠCH - BÁNH GỪNG" data-en="Royalty - Coolberg">ROYALTY - BÁNH ĂN KIÊNG - BÁNH YẾN MẠCH - BÁNH GỪNG</h3>
-          <p data-vi="Bánh quy ăn kiêng Digestives, Ginger Nuts, Oaties — Royalty (Vương Quốc Anh)." data-en="Dietary Digestives, Ginger Nuts and Oaties biscuits — Royalty (UK).">Bánh quy ăn kiêng Digestives, Ginger Nuts, Oaties — Royalty (Vương Quốc Anh).</p>
-          <a class="product-link" href="catalogue.html#royalty-banh-an-kieng-banh-yen-mach-banh-tra-banh-gung-4" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
+
+        <article class="need-card">
+          <div class="need-img"><img src="assets/catalog/coolberg-thuc-uong-khong-con-5/nuoc-vi-dau-hieu-coolberg-strawberry-330ml.webp" alt="Thức uống không cồn Coolberg vị dâu" width="400" height="400" loading="lazy"></div>
+          <div class="need-body">
+            <div class="need-meta"><span class="need-num">04</span><span class="need-count"><b>12</b> <span data-vi="sản phẩm" data-en="products">sản phẩm</span></span></div>
+            <h3 data-vi="Đồ uống không cồn" data-en="Non-alcoholic drinks">Đồ uống không cồn</h3>
+            <p data-vi="Thức uống không cồn Coolberg nhiều hương vị: đào, dâu, bạc hà, gừng, táo, nam việt quất… và nước gừng Royalty." data-en="Coolberg non-alcoholic drinks in many flavours — peach, strawberry, mint, ginger, apple, cranberry… — plus Royalty ginger.">Thức uống không cồn Coolberg nhiều hương vị: đào, dâu, bạc hà, gừng, táo, nam việt quất… và nước gừng Royalty.</p>
+            <div class="need-brands">
+              <a href="catalogue.html#coolberg-thuc-uong-khong-con-5" target="_blank" rel="noopener">Coolberg</a>
+              <a href="catalogue.html#coolberg-thuc-uong-khong-con-5" target="_blank" rel="noopener">Royalty Ginger</a>
+            </div>
+            <a class="need-link" href="catalogue.html#coolberg-thuc-uong-khong-con-5" target="_blank" rel="noopener"><span data-vi="Xem trong catalogue" data-en="View in catalogue">Xem trong catalogue</span> →</a>
+          </div>
         </article>
-        <article class="product-card" id="product-04">
-          <div class="product-img"><img src="assets/catalog/coolberg-thuc-uong-khong-con-5/nuoc-vi-gung-hieu-coolberg-ginger-330ml.webp" alt="ROYALTY - COOLBERG - THỨC UỐNG KHÔNG CỒN"></div>
-          <h3 data-vi="ROYALTY - COOLBERG - THỨC UỐNG KHÔNG CỒN" data-en="Non-Alcoholic Drinks">ROYALTY - COOLBERG - THỨC UỐNG KHÔNG CỒN</h3>
-          <p data-vi="12 loại thức uống không cồn 330ml — Coolberg (Ấn Độ) / Royalty Ginger (Vương Quốc Anh)." data-en="12 non-alcoholic drinks 330ml — Coolberg (India) / Royalty Ginger (UK).">12 loại thức uống không cồn 330ml — Coolberg (Ấn Độ) / Royalty Ginger (Vương Quốc Anh).</p>
-          <a class="product-link" href="catalogue.html#coolberg-thuc-uong-khong-con-5" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
+
+        <article class="need-card">
+          <div class="need-img"><img src="assets/catalog/cleary-s-siro-la-phong-6/siro-la-phong-nguyen-chat-hieu-cleary-s-pure-maple-syrup-236ml.webp" alt="Siro lá phong Cleary's" width="400" height="400" loading="lazy"></div>
+          <div class="need-body">
+            <div class="need-meta"><span class="need-num">05</span><span class="need-count"><b>10</b> <span data-vi="sản phẩm" data-en="products">sản phẩm</span></span></div>
+            <h3 data-vi="Gia vị, siro &amp; đồ hộp" data-en="Pantry: syrups, spices &amp; canned">Gia vị, siro &amp; đồ hộp</h3>
+            <p data-vi="Siro lá phong nguyên chất, giấm táo hữu cơ và giấm táo mật ong, gia vị hữu cơ và cá trích đóng hộp." data-en="Pure maple syrup, organic and honey apple cider vinegar, organic spices and canned sardines.">Siro lá phong nguyên chất, giấm táo hữu cơ và giấm táo mật ong, gia vị hữu cơ và cá trích đóng hộp.</p>
+            <div class="need-brands">
+              <a href="catalogue.html#cleary-s-siro-la-phong-6" target="_blank" rel="noopener">Cleary's</a>
+              <a href="catalogue.html#briovinegars-dam-tao-huu-co-8" target="_blank" rel="noopener">Briovinegars</a>
+              <a href="catalogue.html#spices-gia-vi-nau-an-huu-co-13" target="_blank" rel="noopener">Just Organik</a>
+              <a href="catalogue.html#nison-ca-ong-hop-9" target="_blank" rel="noopener">Nison</a>
+            </div>
+            <a class="need-link" href="catalogue.html#cleary-s-siro-la-phong-6" target="_blank" rel="noopener"><span data-vi="Xem trong catalogue" data-en="View in catalogue">Xem trong catalogue</span> →</a>
+          </div>
         </article>
-        <article class="product-card" id="product-05">
-          <div class="product-img"><img src="assets/catalog/cleary-s-siro-la-phong-6/siro-la-phong-nguyen-chat-hieu-cleary-s-pure-maple-syrup-236ml.webp" alt="CLEARY'S - SIRO LÁ PHONG"></div>
-          <h3 data-vi="CLEARY'S - SIRO LÁ PHONG" data-en="Maple Syrup">CLEARY'S - SIRO LÁ PHONG</h3>
-          <p data-vi="Siro lá phong nguyên chất 236ml — Cleary's (Canada)." data-en="Pure maple syrup 236ml — Cleary's (Canada).">Siro lá phong nguyên chất 236ml — Cleary's (Canada).</p>
-          <a class="product-link" href="catalogue.html#cleary-s-siro-la-phong-6" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-06">
-          <div class="product-img"><img src="assets/catalog/briovinegars-dam-tao-huu-co-8/giam-tao-huu-co-hieu-briovinegars-organic-apple-cider-vinegar-473ml.webp" alt="BRIOVINEGARS - GIẤM TÁO HỮU CƠ"></div>
-          <h3 data-vi="BRIOVINEGARS - GIẤM TÁO HỮU CƠ" data-en="Organic Cider Vinegar">BRIOVINEGARS - GIẤM TÁO HỮU CƠ</h3>
-          <p data-vi="Dấm táo hữu cơ nguyên chất 473ml — Briovinegars (Ấn Độ)." data-en="Organic apple cider vinegar 473ml — Briovinegars (India).">Dấm táo hữu cơ nguyên chất 473ml — Briovinegars (Ấn Độ).</p>
-          <a class="product-link" href="catalogue.html#briovinegars-dam-tao-huu-co-8" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-07">
-          <div class="product-img"><img src="assets/catalog/pik-bot-lam-banh-7/bot-lam-banh-vani-hieu-pik-cake-mix-velvet-vanilla-250g.webp" alt="PIK - BỘT LÀM BÁNH"></div>
-          <h3 data-vi="PIK - BỘT LÀM BÁNH" data-en="Baking Mixes">PIK - BỘT LÀM BÁNH</h3>
-          <p data-vi="11 sản phẩm bột làm bánh: men khô, bột nở, bột cacao, hỗn hợp bột bánh — Pik (Ấn Độ)." data-en="11 baking products: dry yeast, baking soda, cocoa powder, cake &amp; pancake mixes — Pik (India).">11 sản phẩm bột làm bánh: men khô, bột nở, bột cacao, hỗn hợp bột bánh — Pik (Ấn Độ).</p>
-          <a class="product-link" href="catalogue.html#pik-bot-lam-banh-7" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-08">
-          <div class="product-img"><img src="assets/catalog/nison-ca-ong-hop-9/ca-trich-ngam-dau-thuc-vat-hieu-nison-nison-sardines-in-vegetable-oil-125g.webp" alt="NISON - CÁ ĐÓNG HỘP"></div>
-          <h3 data-vi="NISON - CÁ ĐÓNG HỘP" data-en="Canned Sardines">NISON - CÁ ĐÓNG HỘP</h3>
-          <p data-vi="Cá trích đóng hộp: sốt cà chua, sốt cay, ngâm dầu thực vật — Nison (Indonesia)." data-en="Canned sardines: tomato sauce, extra hot sauce, vegetable oil — Nison (Indonesia).">Cá trích đóng hộp: sốt cà chua, sốt cay, ngâm dầu thực vật — Nison (Indonesia).</p>
-          <a class="product-link" href="catalogue.html#nison-ca-ong-hop-9" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-09">
-          <div class="product-img"><img src="assets/catalog/just-organik-ca-loai-au-hat-bot-organic-10/hat-den-huu-co-hieu-just-organik-organic-amaranth-500g.webp" alt="JUST ORGANIK - CÁC LOẠI ĐẬU - HẠT - BỘT….. ORGANIC"></div>
-          <h3 data-vi="JUST ORGANIK - CÁC LOẠI ĐẬU - HẠT - BỘT….. ORGANIC" data-en="Organic Pulses, Seeds &amp; Grains">JUST ORGANIK - CÁC LOẠI ĐẬU - HẠT - BỘT….. ORGANIC</h3>
-          <p data-vi="9 loại hạt organic: amaranth, quinoa, kiều mạch, kê, yến mạch... — Just Organik (Ấn Độ)." data-en="9 organic seeds &amp; grains: amaranth, quinoa, buckwheat, millet, oats... — Just Organik (India).">9 loại hạt organic: amaranth, quinoa, kiều mạch, kê, yến mạch... — Just Organik (Ấn Độ).</p>
-          <a class="product-link" href="catalogue.html#just-organik-ca-loai-au-hat-bot-organic-10" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-10">
-          <div class="product-img"><img src="assets/catalog/pulses-lentils-au-huu-co-11/au-o-tay-huu-co-hieu-just-organik-organic-red-kindey-beans-500g.webp" alt="PULSES &amp; LENTILS _ ĐẬU HỮU CƠ"></div>
-          <h3 data-vi="PULSES &amp; LENTILS _ ĐẬU HỮU CƠ" data-en="Organic Pulses &amp; Lentils">PULSES &amp; LENTILS _ ĐẬU HỮU CƠ</h3>
-          <p data-vi="10 loại đậu hữu cơ: đậu gà, đậu lăng, đậu nành, đậu đỏ tây... — Just Organik (Ấn Độ)." data-en="10 organic pulses &amp; lentils: chickpeas, lentils, soybeans, red kidney beans... — Just Organik (India).">10 loại đậu hữu cơ: đậu gà, đậu lăng, đậu nành, đậu đỏ tây... — Just Organik (Ấn Độ).</p>
-          <a class="product-link" href="catalogue.html#pulses-lentils-au-huu-co-11" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-11">
-          <div class="product-img"><img src="assets/catalog/flours-bot-lam-banh-huu-co-12/bot-huu-co-hieu-just-organik-organic-9-grains-flour-1kg.webp" alt="FLOURS _ BỘT LÀM BÁNH HỮU CƠ"></div>
-          <h3 data-vi="FLOURS _ BỘT LÀM BÁNH HỮU CƠ" data-en="Organic Flours">FLOURS _ BỘT LÀM BÁNH HỮU CƠ</h3>
-          <p data-vi="5 loại bột làm bánh hữu cơ: bột bắp, bột gạo, bột yến mạch, bột kiều mạch — Just Organik (Ấn Độ)." data-en="5 organic flours: corn, rice, oat, buckwheat — Just Organik (India).">5 loại bột làm bánh hữu cơ: bột bắp, bột gạo, bột yến mạch, bột kiều mạch — Just Organik (Ấn Độ).</p>
-          <a class="product-link" href="catalogue.html#flours-bot-lam-banh-huu-co-12" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-12">
-          <div class="product-img"><img src="assets/catalog/spices-gia-vi-nau-an-huu-co-13/hat-methi-huu-co-hieu-just-organik-organic-fenugreek-methi-100g.webp" alt="SPICES _ GIA VỊ NẤU ĂN HỮU CƠ"></div>
-          <h3 data-vi="SPICES _ GIA VỊ NẤU ĂN HỮU CƠ" data-en="Organic Spices">SPICES _ GIA VỊ NẤU ĂN HỮU CƠ</h3>
-          <p data-vi="Gia vị nấu ăn hữu cơ: bột nghệ, hạt methi — Just Organik (Ấn Độ)." data-en="Organic cooking spices: turmeric powder, fenugreek seeds — Just Organik (India).">Gia vị nấu ăn hữu cơ: bột nghệ, hạt methi — Just Organik (Ấn Độ).</p>
-          <a class="product-link" href="catalogue.html#spices-gia-vi-nau-an-huu-co-13" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-13">
-          <div class="product-img"><img src="assets/catalog/english-breeze-nuoc-rua-tay-14/handwash-mountain-herbs-500ml.webp" alt="ENGLISH BREEZE - NƯỚC RỬA TAY"></div>
-          <h3 data-vi="ENGLISH BREEZE - NƯỚC RỬA TAY" data-en="Scented Hand Wash">ENGLISH BREEZE - NƯỚC RỬA TAY</h3>
-          <p data-vi="5 loại nước rửa tay tinh dầu thơm 500ml — English Breeze (Vương Quốc Anh)." data-en="5 scented hand washes 500ml — English Breeze (UK).">5 loại nước rửa tay tinh dầu thơm 500ml — English Breeze (Vương Quốc Anh).</p>
-          <a class="product-link" href="catalogue.html#english-breeze-nuoc-rua-tay-14" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
-        </article>
-        <article class="product-card" id="product-14">
-          <div class="product-img"><img src="assets/catalog/taylor-trai-cay-kho-cao-cap-goi-nho-smart-packs-1/man-kho-taylor-prunes-naturally-sweet-50g.webp" alt="TAYLOR - TRÁI CÂY KHÔ CAO CẤP SMART PACKS"></div>
-          <h3 data-vi="TAYLOR - TRÁI CÂY KHÔ CAO CẤP SMART PACKS" data-en="Premium Dried Fruits Smart Packs">TAYLOR - TRÁI CÂY KHÔ CAO CẤP SMART PACKS</h3>
-          <p data-vi="Gói nhỏ tiện lợi 50g, 45g: mận khô, trái anh đào khô — Taylor (Mỹ)." data-en="Handy 50g, 45g packs: prunes, dried bing cherries — Taylor (USA).">Gói nhỏ tiện lợi 50g, 45g: mận khô, trái anh đào khô — Taylor (Mỹ).</p>
-          <a class="product-link" href="catalogue.html#taylor-trai-cay-kho-cao-cap" target="_blank" rel="noopener" data-vi="Xem trong Catalogue" data-en="View in Catalogue">Xem trong Catalogue →</a>
+
+        <article class="need-card">
+          <div class="need-img"><img src="assets/catalog/english-breeze-nuoc-rua-tay-14/handwash-mountain-herbs-500ml.webp" alt="Nước rửa tay English Breeze" width="400" height="400" loading="lazy"></div>
+          <div class="need-body">
+            <div class="need-meta"><span class="need-num">06</span><span class="need-count"><b>5</b> <span data-vi="sản phẩm" data-en="products">sản phẩm</span></span></div>
+            <h3 data-vi="Chăm sóc gia đình" data-en="Home care">Chăm sóc gia đình</h3>
+            <p data-vi="Nước rửa tay hương tinh dầu: dừa, hoa súng, thảo mộc, violet và mật ong mùa hè." data-en="Scented hand washes: coconut, lily pond, mountain herbs, violet and summer honey.">Nước rửa tay hương tinh dầu: dừa, hoa súng, thảo mộc, violet và mật ong mùa hè.</p>
+            <div class="need-brands">
+              <a href="catalogue.html#english-breeze-nuoc-rua-tay-14" target="_blank" rel="noopener">English Breeze</a>
+            </div>
+            <a class="need-link" href="catalogue.html#english-breeze-nuoc-rua-tay-14" target="_blank" rel="noopener"><span data-vi="Xem trong catalogue" data-en="View in catalogue">Xem trong catalogue</span> →</a>
+          </div>
         </article>
       </div>
 
       <div class="products-cta">
         <a href="catalogue.html" target="_blank" rel="noopener" class="btn btn-primary" data-vi="Xem toàn bộ Catalogue 2026" data-en="View Full Catalogue 2026">Xem toàn bộ Catalogue 2026</a>
+        <a href="#contact" class="btn btn-ghost" data-vi="Nhận báo giá sỉ" data-en="Get wholesale pricing">Nhận báo giá sỉ</a>
       </div>
     </div>
   </section>
@@ -361,79 +496,138 @@
       </div>
 
       <div class="channel-photo">
-        <img src="assets/banner.png" alt="Khai Thinh distribution channels">
+        <img src="assets/banner.png" alt="Khai Thinh distribution channels" loading="lazy" width="1200" height="450">
       </div>
 
       <div class="channel-grid">
         <a class="channel-card" href="https://shopee.vn/khaithinh" target="_blank" rel="noopener">
-          <div class="channel-logo"><img src="assets/channel-shopee.png" alt="Shopee logo"></div>
+          <div class="channel-logo"><img src="assets/channel-shopee.png" alt="Shopee logo" loading="lazy"></div>
           <h3>Shopee Mall</h3>
           <p data-vi="Cửa hàng chính hãng trên Shopee Mall" data-en="Official store on Shopee Mall">Cửa hàng chính hãng trên Shopee Mall</p>
         </a>
         <a class="channel-card" href="https://www.lazada.vn/shop/cong-ty-tnhh-tm-dv-khai-thinh/" target="_blank" rel="noopener">
-          <div class="channel-logo-wide"><img src="assets/channel-lazada.png" alt="Lazada logo"></div>
+          <div class="channel-logo-wide"><img src="assets/channel-lazada.png" alt="Lazada logo" loading="lazy"></div>
           <h3>LazMall</h3>
           <p data-vi="Cửa hàng Good Health Mart trên LazMall" data-en="Good Health Mart store on LazMall">Cửa hàng Good Health Mart trên LazMall</p>
         </a>
-        <div class="channel-card">
+        <a class="channel-card" href="#contact">
           <div class="channel-logo"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39A2 2 0 009.66 17h8.66a2 2 0 001.97-1.61L23 6H6"></path></svg></div>
           <h3 data-vi="Bán buôn &amp; Bán lẻ" data-en="Wholesale &amp; Retail">Bán buôn &amp; Bán lẻ</h3>
           <p data-vi="Hợp tác phân phối cho các nhà bán buôn, siêu thị và cửa hàng trên toàn quốc." data-en="Distribution partnership for wholesalers, supermarkets and retail stores nationwide.">Hợp tác phân phối cho các nhà bán buôn, siêu thị và cửa hàng trên toàn quốc.</p>
-        </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
+  <!-- ===== CONTACT / LEAD FORM ===== -->
   <section class="section contact" id="contact">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow" data-vi="Liên hệ" data-en="Contact">Liên hệ</span>
-        <h2 data-vi="Kết nối với chúng tôi" data-en="Get in Touch">Kết nối với chúng tôi</h2>
+        <span class="eyebrow" data-vi="Liên hệ hợp tác" data-en="Partner with us">Liên hệ hợp tác</span>
+        <h2 data-vi="Nhận báo giá &amp; tư vấn phân phối" data-en="Get a quote &amp; distribution advice">Nhận báo giá &amp; tư vấn phân phối</h2>
+        <p class="section-sub" data-vi="Để lại thông tin, đội ngũ Khải Thịnh sẽ liên hệ lại với bạn trong giờ làm việc." data-en="Leave your details and the Khai Thinh team will get back to you during business hours.">Để lại thông tin, đội ngũ Khải Thịnh sẽ liên hệ lại với bạn trong giờ làm việc.</p>
       </div>
 
       <div class="contact-layout">
-        <div class="contact-hero">
-          <h3 data-vi="Chúng tôi luôn sẵn sàng" data-en="We are always ready">Chúng tôi luôn sẵn sàng</h3>
-          <p data-vi="Đội ngũ Khải Thịnh sẵn sàng tư vấn và hỗ trợ mọi nhu cầu hợp tác nhập khẩu &amp; phân phối của bạn." data-en="The Khai Thinh team is ready to advise and support all of your import &amp; distribution needs.">Đội ngũ Khải Thịnh sẵn sàng tư vấn và hỗ trợ mọi nhu cầu hợp tác nhập khẩu &amp; phân phối của bạn.</p>
-          <div class="ch-row"><span>📞</span><div><small data-vi="Hotline" data-en="Hotline">Hotline</small><strong><a href="tel:+84903674959" class="ch-link">0903 674 959</a></strong></div></div>
-          <div class="ch-row"><span>✉️</span><div><small data-vi="Email" data-en="Email">Email</small><strong><a href="mailto:khoi.nlb@khaithinh.com.vn" class="ch-link">khoi.nlb@khaithinh.com.vn</a></strong></div></div>
-          <div class="ch-row"><span>📞</span><div><small data-vi="Điện thoại bàn" data-en="Landline">Điện thoại bàn</small><strong><a href="tel:+842839161027" class="ch-link">+84 (28) 3916 1027</a></strong></div></div>
-          <div class="ch-row"><span>📠</span><div><small data-vi="Fax" data-en="Fax">Fax</small><strong>+84 (28) 3916 5669</strong></div></div>
-          <div class="ch-row"><span>📍</span><div><small data-vi="Trụ sở" data-en="Office">Trụ sở</small><strong>Quận Gò Vấp, TP. Hồ Chí Minh</strong></div></div>
-          <a class="btn btn-light" href="tel:+84903674959" data-vi="Gọi hotline" data-en="Call Hotline">Gọi hotline</a>
-        </div>
+        <form class="lead-form" id="leadForm" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label"><span data-vi="Họ và tên" data-en="Full name">Họ và tên</span> <b class="req">*</b></span>
+              <input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Nguyễn Văn A" data-vi-ph="Nguyễn Văn A" data-en-ph="Your name">
+            </label>
+            <label class="field">
+              <span class="field-label"><span data-vi="Số điện thoại" data-en="Phone number">Số điện thoại</span> <b class="req">*</b></span>
+              <input type="tel" name="phone" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="09xx xxx xxx" data-vi-ph="09xx xxx xxx" data-en-ph="+84 9xx xxx xxx">
+            </label>
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input type="email" name="email" maxlength="120" autocomplete="email" placeholder="ban@congty.vn" data-vi-ph="ban@congty.vn" data-en-ph="you@company.com">
+            </label>
+            <label class="field">
+              <span class="field-label"><span data-vi="Công ty / Cửa hàng" data-en="Company / Store">Công ty / Cửa hàng</span></span>
+              <input type="text" name="company" maxlength="150" autocomplete="organization" placeholder="Tên doanh nghiệp (nếu có)" data-vi-ph="Tên doanh nghiệp (nếu có)" data-en-ph="Business name (optional)">
+            </label>
+            <label class="field">
+              <span class="field-label"><span data-vi="Bạn là" data-en="You are">Bạn là</span> <b class="req">*</b></span>
+              <select name="type" required>
+                <option value="" data-vi="— Chọn loại hình —" data-en="— Select —">— Chọn loại hình —</option>
+                <option value="retail" data-vi="Siêu thị / Chuỗi bán lẻ" data-en="Supermarket / Retail chain">Siêu thị / Chuỗi bán lẻ</option>
+                <option value="agent" data-vi="Đại lý / Nhà phân phối" data-en="Wholesaler / Distributor">Đại lý / Nhà phân phối</option>
+                <option value="store" data-vi="Cửa hàng thực phẩm sạch / Tạp hóa" data-en="Grocery / Health-food store">Cửa hàng thực phẩm sạch / Tạp hóa</option>
+                <option value="horeca" data-vi="Nhà hàng / Khách sạn / Café" data-en="Restaurant / Hotel / Café">Nhà hàng / Khách sạn / Café</option>
+                <option value="brand" data-vi="Thương hiệu tìm nhà phân phối" data-en="Brand seeking a distributor">Thương hiệu tìm nhà phân phối</option>
+                <option value="other" data-vi="Khác (quà tặng, mua số lượng lớn…)" data-en="Other (corporate gifts, bulk orders…)">Khác (quà tặng, mua số lượng lớn…)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label"><span data-vi="Tỉnh / Thành phố" data-en="Province / City">Tỉnh / Thành phố</span></span>
+              <input type="text" name="region" maxlength="80" autocomplete="address-level1" placeholder="TP. Hồ Chí Minh" data-vi-ph="TP. Hồ Chí Minh" data-en-ph="Ho Chi Minh City">
+            </label>
 
-        <div class="contact-cards">
-          <div class="contact-card">
-            <div class="contact-icon">📍</div>
-            <div>
-              <h3 data-vi="Địa chỉ" data-en="Address">Địa chỉ</h3>
-              <p>82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh, Việt Nam</p>
-              <p class="en" data-en-only>82, The 4th Street, An Hoi Dong Ward, Ho Chi Minh City, Vietnam</p>
-              <a class="cc-link" href="https://www.google.com/maps?q=82+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+4+Ph%C6%B0%E1%BB%9Dng+An+H%E1%BB%99i+%C4%90%C3%B4ng+TP.HCM" target="_blank" rel="noopener" data-vi="Xem bản đồ" data-en="View map">Xem bản đồ</a>
-            </div>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon">⏰</div>
-            <div>
-              <h3 data-vi="Giờ làm việc" data-en="Working Hours">Giờ làm việc</h3>
-              <div class="hours"><span data-vi="Thứ 2 – Thứ 6" data-en="Monday – Friday">Thứ 2 – Thứ 6</span><b>8:00 – 17:30</b></div>
-              <div class="hours"><span data-vi="Thứ 7" data-en="Saturday">Thứ 7</span><b>8:00 – 12:00</b></div>
-            </div>
-          </div>
-          <div class="contact-card">
-            <div class="contact-icon">🛍️</div>
-            <div>
-              <h3 data-vi="Mua hàng online" data-en="Shop Online">Mua hàng online</h3>
-              <p data-vi="Đặt hàng dễ dàng tại các cửa hàng chính hãng trên sàn thương mại điện tử." data-en="Order easily at our official stores on e-commerce platforms.">Đặt hàng dễ dàng tại các cửa hàng chính hãng trên sàn thương mại điện tử.</p>
-              <div class="shop-links">
-                <a href="https://shopee.vn/khaithinh" target="_blank" rel="noopener">Shopee Mall</a>
-                <a href="https://www.lazada.vn/shop/cong-ty-tnhh-tm-dv-khai-thinh/" target="_blank" rel="noopener">LazMall</a>
+            <fieldset class="field field-full">
+              <legend class="field-label"><span data-vi="Nhóm sản phẩm quan tâm" data-en="Products of interest">Nhóm sản phẩm quan tâm</span></legend>
+              <div class="chip-checks">
+                <label class="chip-check"><input type="checkbox" name="interests" value="fruits"><span data-vi="Trái cây khô &amp; nước ép" data-en="Dried fruits &amp; juices">Trái cây khô &amp; nước ép</span></label>
+                <label class="chip-check"><input type="checkbox" name="interests" value="organic"><span data-vi="Ngũ cốc, đậu &amp; bột hữu cơ" data-en="Organic grains &amp; pulses">Ngũ cốc, đậu &amp; bột hữu cơ</span></label>
+                <label class="chip-check"><input type="checkbox" name="interests" value="bakery"><span data-vi="Bánh &amp; nguyên liệu làm bánh" data-en="Biscuits &amp; baking">Bánh &amp; nguyên liệu làm bánh</span></label>
+                <label class="chip-check"><input type="checkbox" name="interests" value="drinks"><span data-vi="Đồ uống không cồn" data-en="Non-alcoholic drinks">Đồ uống không cồn</span></label>
+                <label class="chip-check"><input type="checkbox" name="interests" value="pantry"><span data-vi="Gia vị, siro &amp; đồ hộp" data-en="Pantry">Gia vị, siro &amp; đồ hộp</span></label>
+                <label class="chip-check"><input type="checkbox" name="interests" value="home"><span data-vi="Chăm sóc gia đình" data-en="Home care">Chăm sóc gia đình</span></label>
               </div>
+            </fieldset>
+
+            <label class="field field-full">
+              <span class="field-label"><span data-vi="Nội dung" data-en="Message">Nội dung</span></span>
+              <textarea name="message" rows="4" maxlength="2000" placeholder="Sản phẩm, số lượng dự kiến, khu vực giao hàng…" data-vi-ph="Sản phẩm, số lượng dự kiến, khu vực giao hàng…" data-en-ph="Products, expected quantities, delivery area…"></textarea>
+            </label>
+
+            <!-- Honeypot chống spam: người dùng thật không thấy ô này -->
+            <div class="hp-field" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
             </div>
           </div>
-        </div>
+
+          <p class="form-consent" data-vi="Bằng việc gửi thông tin, bạn đồng ý để Khải Thịnh liên hệ lại qua điện thoại, Zalo hoặc email." data-en="By submitting, you agree that Khai Thinh may contact you by phone, Zalo or email.">Bằng việc gửi thông tin, bạn đồng ý để Khải Thịnh liên hệ lại qua điện thoại, Zalo hoặc email.</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="leadSubmit" data-vi="Gửi yêu cầu" data-en="Send request">Gửi yêu cầu</button>
+          </div>
+          <div class="form-status" id="leadStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <aside class="contact-hero">
+          <h3 data-vi="Liên hệ trực tiếp" data-en="Contact us directly">Liên hệ trực tiếp</h3>
+          <div class="ch-row">
+            <span class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <div><small>Hotline · Zalo</small><strong><a href="tel:+84903674959" class="ch-link">0903 674 959</a></strong></div>
+          </div>
+          <div class="ch-row">
+            <span class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <div><small>Email</small><strong><a href="mailto:khoi.nlb@khaithinh.com.vn" class="ch-link">khoi.nlb@khaithinh.com.vn</a></strong></div>
+          </div>
+          <div class="ch-row">
+            <span class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg></span>
+            <div><small data-vi="Điện thoại bàn · Fax" data-en="Landline · Fax">Điện thoại bàn · Fax</small><strong><a href="tel:+842839161027" class="ch-link">+84 (28) 3916 1027</a> · +84 (28) 3916 5669</strong></div>
+          </div>
+          <div class="ch-row">
+            <span class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div>
+              <small data-vi="Địa chỉ" data-en="Address">Địa chỉ</small>
+              <strong data-vi="82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh" data-en="82, Street No. 4, An Hoi Dong Ward, Ho Chi Minh City">82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh</strong>
+              <a class="ch-map" href="https://www.google.com/maps?q=82+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+4+Ph%C6%B0%E1%BB%9Dng+An+H%E1%BB%99i+%C4%90%C3%B4ng+TP.HCM" target="_blank" rel="noopener" data-vi="Xem bản đồ →" data-en="View map →">Xem bản đồ →</a>
+            </div>
+          </div>
+          <div class="ch-row">
+            <span class="ch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div>
+              <small data-vi="Giờ làm việc" data-en="Working hours">Giờ làm việc</small>
+              <strong data-vi="T2 – T6: 8:00 – 17:30 · T7: 8:00 – 12:00" data-en="Mon – Fri: 8:00 – 17:30 · Sat: 8:00 – 12:00">T2 – T6: 8:00 – 17:30 · T7: 8:00 – 12:00</strong>
+            </div>
+          </div>
+          <div class="ch-actions">
+            <a class="btn btn-light" href="tel:+84903674959" data-vi="Gọi hotline" data-en="Call hotline">Gọi hotline</a>
+            <a class="btn btn-zalo" href="https://zalo.me/0903674959" target="_blank" rel="noopener" data-vi="Chat Zalo" data-en="Chat on Zalo">Chat Zalo</a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -443,9 +637,9 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col footer-brand-col">
-          <div class="footer-logo-wrap"><img src="assets/logo-fb.png" alt="Khai Thinh" class="footer-logo"></div>
+          <div class="footer-logo-wrap"><img src="assets/logo-fb.png" alt="Khai Thinh" class="footer-logo" loading="lazy"></div>
           <p class="footer-company" data-vi="CÔNG TY TNHH TM DV KHẢI THỊNH" data-en="KHAI THINH TRADING SERVICE CO., LTD">CÔNG TY TNHH TM DV KHẢI THỊNH</p>
-          <p class="footer-about" data-vi="Nhà phân phối các sản phẩm nhập khẩu cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia kể từ năm 2008." data-en="A distributor of premium imported products from the US, UK, Canada, India and Indonesia since 2008.">Nhà phân phối các sản phẩm nhập khẩu cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia kể từ năm 2008.</p>
+          <p class="footer-about" data-vi="Thành lập năm 2008. Nhà phân phối độc quyền tại Việt Nam của 10 thương hiệu thực phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia." data-en="Founded in 2008. Exclusive Vietnam distributor for 10 premium food brands from the US, UK, Canada, India and Indonesia.">Thành lập năm 2008. Nhà phân phối độc quyền tại Việt Nam của 10 thương hiệu thực phẩm cao cấp từ Mỹ, Anh, Canada, Ấn Độ và Indonesia.</p>
           <a class="footer-fb" href="https://www.facebook.com/khaithinh.com.vn" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
             <span data-vi="Theo dõi trên Facebook" data-en="Follow us on Facebook">Theo dõi trên Facebook</span>
@@ -454,31 +648,32 @@
         <div class="footer-col">
           <h4 data-vi="Liên kết nhanh" data-en="Quick Links">Liên kết nhanh</h4>
           <ul>
-            <li><a href="#home" data-vi="Trang chủ" data-en="Home">Trang chủ</a></li>
             <li><a href="#about" data-vi="Giới thiệu" data-en="About Us">Giới thiệu</a></li>
+            <li><a href="#why" data-vi="Vì sao chọn Khải Thịnh" data-en="Why Khai Thinh">Vì sao chọn Khải Thịnh</a></li>
             <li><a href="#brands" data-vi="Thương hiệu" data-en="Brands">Thương hiệu</a></li>
             <li><a href="#products" data-vi="Sản phẩm" data-en="Products">Sản phẩm</a></li>
             <li><a href="#channels" data-vi="Kênh phân phối" data-en="Channels">Kênh phân phối</a></li>
+            <li><a href="#contact" data-vi="Liên hệ hợp tác" data-en="Partner with us">Liên hệ hợp tác</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 data-vi="Sản phẩm" data-en="Products">Sản phẩm</h4>
           <ul>
-            <li><a href="catalogue.html#taylor-trai-cay-kho-huu-co-cao-cap-usa-0" target="_blank" rel="noopener" data-vi="Trái cây khô hữu cơ" data-en="Organic Dried Fruits">Trái cây khô hữu cơ</a></li>
-            <li><a href="catalogue.html#coolberg-thuc-uong-khong-con-5" target="_blank" rel="noopener" data-vi="Thức uống không cồn" data-en="Non-Alcoholic Drinks">Thức uống không cồn</a></li>
-            <li><a href="catalogue.html#just-organik-ca-loai-au-hat-bot-organic-10" target="_blank" rel="noopener" data-vi="Đậu, hạt &amp; bột organic" data-en="Organic Pulses, Seeds &amp; Grains">Đậu, hạt &amp; bột organic</a></li>
-            <li><a href="catalogue.html#pik-bot-lam-banh-7" target="_blank" rel="noopener" data-vi="Bột làm bánh" data-en="Baking Mixes">Bột làm bánh</a></li>
-            <li><a href="catalogue.html#cleary-s-siro-la-phong-6" target="_blank" rel="noopener" data-vi="Siro lá phong" data-en="Maple Syrup">Siro lá phong</a></li>
-            <li><a href="catalogue.html#english-breeze-nuoc-rua-tay-14" target="_blank" rel="noopener" data-vi="Nước rửa tay" data-en="Scented Hand Wash">Nước rửa tay</a></li>
+            <li><a href="catalogue.html#taylor-trai-cay-kho-cao-cap" target="_blank" rel="noopener" data-vi="Trái cây khô &amp; nước ép" data-en="Dried fruits &amp; juices">Trái cây khô &amp; nước ép</a></li>
+            <li><a href="catalogue.html#just-organik-ca-loai-au-hat-bot-organic-10" target="_blank" rel="noopener" data-vi="Ngũ cốc, đậu &amp; bột hữu cơ" data-en="Organic grains, pulses &amp; flours">Ngũ cốc, đậu &amp; bột hữu cơ</a></li>
+            <li><a href="catalogue.html#royalty-banh-an-kieng-banh-yen-mach-banh-tra-banh-gung-4" target="_blank" rel="noopener" data-vi="Bánh quy &amp; nguyên liệu làm bánh" data-en="Biscuits &amp; baking">Bánh quy &amp; nguyên liệu làm bánh</a></li>
+            <li><a href="catalogue.html#coolberg-thuc-uong-khong-con-5" target="_blank" rel="noopener" data-vi="Đồ uống không cồn" data-en="Non-alcoholic drinks">Đồ uống không cồn</a></li>
+            <li><a href="catalogue.html#cleary-s-siro-la-phong-6" target="_blank" rel="noopener" data-vi="Gia vị, siro &amp; đồ hộp" data-en="Pantry: syrups, spices &amp; canned">Gia vị, siro &amp; đồ hộp</a></li>
+            <li><a href="catalogue.html#english-breeze-nuoc-rua-tay-14" target="_blank" rel="noopener" data-vi="Chăm sóc gia đình" data-en="Home care">Chăm sóc gia đình</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 data-vi="Liên hệ" data-en="Contact">Liên hệ</h4>
           <ul class="footer-contact">
-            <li><span>📞</span><span><a href="tel:+84903674959">0903 674 959</a> <small data-vi="(Hotline)" data-en="(Hotline)">(Hotline)</small></span></li>
+            <li><span>📞</span><span><a href="tel:+84903674959">0903 674 959</a> <small>(Hotline · Zalo)</small></span></li>
             <li><span>✉️</span><span><a href="mailto:khoi.nlb@khaithinh.com.vn">khoi.nlb@khaithinh.com.vn</a></span></li>
-            <li><span>🏢</span><span><a href="tel:+842839161027">(+8428) 3916 1027</a> · 📠 (+8428) 3916 5669</span></li>
-            <li><span>📍</span><span data-vi="82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh" data-en="82, The 4th Street, An Hoi Dong Ward, Ho Chi Minh City">82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh</span></li>
+            <li><span>🏢</span><span><a href="tel:+842839161027">(+8428) 3916 1027</a> · Fax (+8428) 3916 5669</span></li>
+            <li><span>📍</span><span data-vi="82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh" data-en="82, Street No. 4, An Hoi Dong Ward, Ho Chi Minh City">82, Đường số 4, Phường An Hội Đông, TP. Hồ Chí Minh</span></li>
             <li><span>⏰</span><span data-vi="T2 – T6: 8:00 – 17:30 · T7: 8:00 – 12:00" data-en="Mon – Fri: 8:00 – 17:30 · Sat: 8:00 – 12:00">T2 – T6: 8:00 – 17:30 · T7: 8:00 – 12:00</span></li>
           </ul>
         </div>
@@ -489,12 +684,25 @@
     </div>
   </footer>
 
+  <!-- ===== LIÊN HỆ NHANH ===== -->
+  <!-- Số Zalo dùng chung với hotline. Nếu có Zalo OA, thay link https://zalo.me/0903674959 ở các vị trí trong trang. -->
+  <div class="float-actions">
+    <a class="fa-btn fa-zalo" href="https://zalo.me/0903674959" target="_blank" rel="noopener" aria-label="Chat Zalo">Zalo</a>
+    <a class="fa-btn fa-phone" href="tel:+84903674959" aria-label="Gọi hotline 0903 674 959"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  </div>
+
+  <nav class="mobile-cta" aria-label="Liên hệ nhanh">
+    <a href="tel:+84903674959"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-vi="Gọi ngay" data-en="Call">Gọi ngay</span></a>
+    <a href="https://zalo.me/0903674959" target="_blank" rel="noopener"><b class="zalo-mark">Zalo</b><span>Chat</span></a>
+    <a href="#contact" class="mc-primary"><span data-vi="Nhận báo giá" data-en="Get a quote">Nhận báo giá</span></a>
+  </nav>
+
   <button id="backToTop" class="back-to-top" aria-label="Lên đầu trang">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
   <script src="js/main.js"></script>
-  <script src="js/prices.js"></script>
+  <script src="js/lead.js"></script>
   <script>
     (function(){
       var y = String(new Date().getFullYear());

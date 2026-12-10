@@ -134,6 +134,20 @@
   .pending-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: transparent; margin-right: 6px; }
   .pending-dot.on { background: #e08020; }
 
+  /* ===== Yêu cầu hợp tác (leads từ form trang chủ) ===== */
+  .modal.wide { width: 920px; }
+  .lead-item { padding: 14px 4px; border-bottom: 1px solid #eef2ef; }
+  .lead-item:last-child { border-bottom: none; }
+  .lead-top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .lead-name { font-weight: 700; color: #0b3327; font-size: 14.5px; }
+  .lead-type { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eef5f1; color: #0b6b3f; font-weight: 700; }
+  .lead-time { margin-left: auto; font-size: 12px; color: #7a8a82; }
+  .lead-contact { font-size: 13.5px; margin-top: 4px; color: #33443c; }
+  .lead-contact a { color: #1b4d86; font-weight: 600; text-decoration: none; }
+  .lead-contact a:hover { text-decoration: underline; }
+  .lead-meta { font-size: 12.5px; color: #55685f; margin-top: 4px; }
+  .lead-msg { font-size: 13.5px; color: #33443c; margin-top: 8px; white-space: pre-wrap; background: #f7faf8; padding: 8px 10px; border-radius: 6px; }
+
 </style>
 </head>
 <body>
@@ -161,6 +175,7 @@
       <button class="save-all" id="saveAllBtn" disabled>Lưu tất cả thay đổi</button>
       <a class="hist-btn" href="/catalogue" target="_blank" rel="noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">Catalogue <span style="font-size:12px;opacity:.8">↗</span></a>
       <button class="hist-btn" id="histBtn">Lịch sử</button>
+      <button class="hist-btn" id="leadsBtn">Yêu cầu hợp tác</button>
       <button class="logout" id="logoutBtn" title="Thoát" aria-label="Thoát"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
     </div>
   </div>
@@ -193,6 +208,18 @@
     <div id="histList"></div>
     <div class="modal-actions">
       <button class="cancel" id="histClose">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="leadsModal">
+  <div class="modal wide">
+    <h3>Yêu cầu hợp tác từ website</h3>
+    <div class="count" id="leadsSummary"></div>
+    <div id="leadsList"></div>
+    <div class="modal-actions">
+      <button class="cancel" id="leadsCsv">Tải CSV</button>
+      <button class="cancel" id="leadsClose">Đóng</button>
     </div>
   </div>
 </div>
@@ -360,7 +387,27 @@
 
   function normalizeLayout(l){
     if (!l || !l.length) return null;
-    return l.map(function(g){ return { num: String(g.num || ""), title: g.title || "", srcs: (g.srcs || []).slice() }; });
+    return withMissingProducts(l.map(function(g){ return { num: String(g.num || ""), title: g.title || "", srcs: (g.srcs || []).slice() }; }));
+  }
+
+  // A saved layout only lists the products that existed when it was saved. Append newer
+  // products from products.json to the group holding their image folder, so they still show.
+  function srcFolder(src){ var parts = String(src).split("/"); return parts.length >= 2 ? parts[parts.length - 2] : ""; }
+  function withMissingProducts(l){
+    var seen = {};
+    l.forEach(function(g){ g.srcs.forEach(function(src){ seen[src] = 1; }); });
+    products.forEach(function(p){
+      if (seen[p.src]) return;
+      var folder = srcFolder(p.src);
+      var target = null;
+      for (var i = 0; i < l.length && !target; i++){
+        if (l[i].srcs.some(function(src){ return srcFolder(src) === folder; })) target = l[i];
+      }
+      if (!target){ target = { num: p.group_num, title: p.group_title, srcs: [] }; l.push(target); }
+      target.srcs.push(p.src);
+      seen[p.src] = 1;
+    });
+    return l;
   }
 
   // Renumber n groups sequentially as 2-digit strings.
@@ -515,6 +562,9 @@
 
     $("saveAllBtn").addEventListener("click", openPublishModal);
     $("histBtn").addEventListener("click", openHistory);
+    $("leadsBtn").addEventListener("click", openLeads);
+    $("leadsClose").addEventListener("click", function(){ $("leadsModal").classList.remove("open"); });
+    $("leadsCsv").addEventListener("click", downloadLeadsCsv);
     $("logoutBtn").addEventListener("click", function(){ localStorage.removeItem(PWD_KEY); location.reload(); });
 
     $("descCancel").addEventListener("click", closePublishModal);
@@ -857,6 +907,100 @@
         showMsg("Lỗi: " + err.message);
         if (err.message.indexOf("401") >= 0 || err.message.indexOf("Sai mật khẩu") >= 0){ logoutLocal(); }
       });
+  }
+
+  // ---- Yêu cầu hợp tác (form trang chủ -> /api/lead) ----
+  var LEAD_TYPE_LABELS = {
+    retail: "Siêu thị / Chuỗi bán lẻ",
+    agent: "Đại lý / Nhà phân phối",
+    store: "Cửa hàng thực phẩm sạch / Tạp hóa",
+    horeca: "Nhà hàng / Khách sạn / Café",
+    brand: "Thương hiệu tìm nhà phân phối",
+    other: "Khác"
+  };
+  var LEAD_INTEREST_LABELS = {
+    fruits: "Trái cây khô & nước ép",
+    organic: "Ngũ cốc, đậu & bột hữu cơ",
+    bakery: "Bánh & nguyên liệu làm bánh",
+    drinks: "Đồ uống không cồn",
+    pantry: "Gia vị, siro & đồ hộp",
+    home: "Chăm sóc gia đình"
+  };
+  var leads = [];
+
+  function fmtLeadTime(iso){
+    return new Date(iso).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  function leadInterests(l){
+    return (l.interests || []).map(function(k){ return LEAD_INTEREST_LABELS[k] || k; }).join(", ");
+  }
+  function zaloLink(phone){
+    var d = String(phone || "").replace(/\D/g, "");
+    if (d.indexOf("84") === 0) d = "0" + d.slice(2);
+    return "https://zalo.me/" + d;
+  }
+
+  function openLeads(){
+    fetch("/api/leads", { headers: authHeaders() })
+      .then(function(r){ return r.json().then(function(d){ return {r:r, d:d}; }); })
+      .then(function(t){
+        if (!t.r.ok){ throw new Error(t.d.error || "Lỗi"); }
+        leads = t.d.leads || [];
+        renderLeads();
+        $("leadsModal").classList.add("open");
+      })
+      .catch(function(err){
+        showMsg("Lỗi: " + err.message);
+        if (err.message.indexOf("Sai mật khẩu") >= 0){ logoutLocal(); }
+      });
+  }
+
+  function renderLeads(){
+    var box = $("leadsList");
+    $("leadsSummary").textContent = leads.length ? (leads.length + " yêu cầu (mới nhất ở trên, tối đa 200)") : "";
+    if (!leads.length){
+      box.innerHTML = '<div class="hist-empty">Chưa có yêu cầu nào.</div>';
+      return;
+    }
+    box.innerHTML = leads.map(function(l){
+      var tel = String(l.phone || "").replace(/[^\d+]/g, "");
+      var contact = '<a href="tel:' + escAttr(tel) + '">' + escHtml(l.phone) + '</a>' +
+        ' · <a href="' + escAttr(zaloLink(l.phone)) + '" target="_blank" rel="noopener">Zalo</a>' +
+        (l.email ? ' · <a href="mailto:' + escAttr(l.email) + '">' + escHtml(l.email) + '</a>' : '');
+      var meta = [l.company, l.region].filter(Boolean).map(escHtml).join(" · ");
+      var interests = leadInterests(l);
+      return '<div class="lead-item">' +
+        '<div class="lead-top">' +
+          '<span class="lead-name">' + escHtml(l.name) + '</span>' +
+          '<span class="lead-type">' + escHtml(LEAD_TYPE_LABELS[l.type] || l.type) + '</span>' +
+          '<span class="lead-time">' + escHtml(fmtLeadTime(l.at)) + '</span>' +
+        '</div>' +
+        '<div class="lead-contact">' + contact + '</div>' +
+        (meta ? '<div class="lead-meta">' + meta + '</div>' : '') +
+        (interests ? '<div class="lead-meta">Quan tâm: ' + escHtml(interests) + '</div>' : '') +
+        (l.message ? '<div class="lead-msg">' + escHtml(l.message) + '</div>' : '') +
+      '</div>';
+    }).join("");
+  }
+
+  function downloadLeadsCsv(){
+    if (!leads.length){ showMsg("Chưa có yêu cầu để tải."); return; }
+    function cell(v){
+      var s = String(v == null ? "" : v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;   // chống CSV injection khi mở bằng Excel
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var rows = [["Thời gian", "Họ tên", "Số điện thoại", "Email", "Công ty", "Loại hình", "Tỉnh/TP", "Quan tâm", "Nội dung", "Ngôn ngữ"]];
+    leads.forEach(function(l){
+      rows.push([fmtLeadTime(l.at), l.name, l.phone, l.email, l.company, LEAD_TYPE_LABELS[l.type] || l.type, l.region, leadInterests(l), l.message, l.lang]);
+    });
+    var csv = "﻿" + rows.map(function(r){ return r.map(cell).join(","); }).join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "yeu-cau-hop-tac-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 0);
   }
 
   function logoutLocal(){ localStorage.removeItem(PWD_KEY); location.reload(); }

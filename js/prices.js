@@ -97,11 +97,12 @@
       var sectionById = {};
       sections.forEach(function (s) { sectionById[s.id] = s; });
       var cardsBySrc = {};
+      var homeGridBySrc = {};
       document.querySelectorAll(".cat-group").forEach(function (s) {
         Array.prototype.forEach.call(s.querySelectorAll(".cat-card"), function (c) {
           var img = c.querySelector(".cat-thumb img");
           var src = img ? img.getAttribute("src") : null;
-          if (src) cardsBySrc[src] = c;
+          if (src) { cardsBySrc[src] = c; homeGridBySrc[src] = s.querySelector(".cat-grid"); }
         });
       });
       var matched = {};
@@ -129,6 +130,11 @@
         (g.srcs || []).forEach(function (src) {
           if (cardsBySrc[src]) { grid.appendChild(cardsBySrc[src]); delete cardsBySrc[src]; }
         });
+      });
+      // Products added to the HTML after the layout was saved are not listed in it:
+      // put them back at the end of their own group instead of dropping them.
+      Object.keys(cardsBySrc).forEach(function (src) {
+        if (homeGridBySrc[src]) homeGridBySrc[src].appendChild(cardsBySrc[src]);
       });
       // Hide sections no longer present in the authoritative layout
       // (deleted/merged groups), matched by id rather than DOM position.

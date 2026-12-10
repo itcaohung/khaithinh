@@ -3,7 +3,7 @@ const JSON_HEADERS = { "content-type": "application/json; charset=utf-8" };
 function corsHeaders(origin) {
   return {
     "access-control-allow-origin": origin || "*",
-    "access-control-allow-methods": "GET,PUT,OPTIONS",
+    "access-control-allow-methods": "GET,PUT,POST,OPTIONS",
     "access-control-allow-headers": "content-type,x-admin-password",
     "access-control-max-age": "86400",
   };
@@ -61,6 +61,102 @@ async function pushVersion(env, snapshot, desc) {
   const trimmed = versions.slice(0, MAX_VERSIONS);
   await env.PRICES.put("versions", JSON.stringify(trimmed));
   return trimmed;
+}
+
+// ---------- Leads (form "Liên hệ hợp tác" trên trang chủ) ----------
+const LEAD_TYPES = ["retail", "agent", "store", "horeca", "brand", "other"];
+const LEAD_INTERESTS = ["fruits", "organic", "bakery", "drinks", "pantry", "home"];
+const LEAD_MAX_BODY = 8 * 1024;
+
+function clean(v, max, multiline) {
+  let s = String(v == null ? "" : v).replace(/\r\n?/g, "\n");
+  s = multiline
+    ? s.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").replace(/\n{3,}/g, "\n\n")
+    : s.replace(/[\u0000-\u001f\u007f]/g, " ");
+  return s.trim().slice(0, max);
+}
+
+// Khóa sắp xếp giảm dần theo thời gian: KV list trả theo thứ tự từ điển tăng dần,
+// nên dùng (MAX - now) để yêu cầu mới nhất nằm đầu danh sách.
+function leadKey(now) {
+  return "lead:" + String(9999999999999 - now).padStart(13, "0") + "-" + Math.random().toString(36).slice(2, 8);
+}
+
+async function handleLead(request, env, origin) {
+  const len = Number(request.headers.get("content-length") || 0);
+  if (len > LEAD_MAX_BODY) return json({ ok: false, error: "too_large" }, 413, origin);
+
+  let body;
+  try {
+    const text = await request.text();
+    if (text.length > LEAD_MAX_BODY) return json({ ok: false, error: "too_large" }, 413, origin);
+    body = JSON.parse(text);
+  } catch (e) {
+    return json({ ok: false, error: "bad_json" }, 400, origin);
+  }
+
+  // Honeypot: bot điền vào ô ẩn -> giả vờ thành công, không lưu.
+  if (clean(body.website, 200)) return json({ ok: true }, 200, origin);
+
+  const lead = {
+    name: clean(body.name, 100),
+    phone: clean(body.phone, 30),
+    email: clean(body.email, 120),
+    company: clean(body.company, 150),
+    type: clean(body.type, 20),
+    region: clean(body.region, 80),
+    interests: Array.isArray(body.interests)
+      ? body.interests.map((x) => clean(x, 20)).filter((x) => LEAD_INTERESTS.includes(x))
+      : [],
+    message: clean(body.message, 2000, true),
+    lang: body.lang === "en" ? "en" : "vi",
+  };
+
+  const errors = [];
+  if (lead.name.length < 2) errors.push("name");
+  const digits = lead.phone.replace(/\D/g, "");
+  if (digits.length < 9 || digits.length > 15 || !/^[+\d\s().-]+$/.test(lead.phone)) errors.push("phone");
+  if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) errors.push("email");
+  if (!LEAD_TYPES.includes(lead.type)) errors.push("type");
+  if (errors.length) return json({ ok: false, error: "invalid", fields: errors }, 400, origin);
+
+  // Giới hạn đơn giản: mỗi IP 1 lần / 60 giây (TTL tối thiểu của KV là 60s).
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (ip) {
+    const rlKey = "rl:lead:" + ip;
+    if (await env.PRICES.get(rlKey)) return json({ ok: false, error: "rate_limited" }, 429, origin);
+    await env.PRICES.put(rlKey, "1", { expirationTtl: 60 });
+  }
+
+  const now = Date.now();
+  const key = leadKey(now);
+  await env.PRICES.put(key, JSON.stringify({ id: key.slice(5), at: new Date(now).toISOString(), ...lead }));
+  return json({ ok: true }, 200, origin);
+}
+
+async function listLeads(env) {
+  const res = await env.PRICES.list({ prefix: "lead:", limit: 200 });
+  const values = await Promise.all(res.keys.map((k) => env.PRICES.get(k.name, "json")));
+  return values.filter(Boolean);
+}
+
+// ---------- Thẻ chia sẻ (Open Graph) ----------
+// HTML ghi og:image / og:url / twitter:image dạng tương đối ("/assets/og-image.jpg").
+// Zalo, Facebook cần URL tuyệt đối -> đổi theo domain đang truy cập, nên chạy đúng trên mọi domain.
+// Cần run_worker_first cho "/" và "/catalogue*" trong wrangler.toml để worker xử lý các trang này.
+const ABS_META_SELECTOR = 'meta[property="og:image"], meta[property="og:url"], meta[name="twitter:image"]';
+
+function withAbsoluteMeta(res, url) {
+  const type = res.headers.get("content-type") || "";
+  if (!type.includes("text/html") || typeof HTMLRewriter === "undefined") return res;
+  return new HTMLRewriter()
+    .on(ABS_META_SELECTOR, {
+      element(el) {
+        const v = el.getAttribute("content");
+        if (v && v.startsWith("/")) el.setAttribute("content", url.origin + v);
+      },
+    })
+    .transform(res);
 }
 
 export default {
@@ -155,11 +251,28 @@ export default {
     }
 
 
+    // ---------- Leads ----------
+    if (path === "/api/lead" && request.method === "POST") {
+      try {
+        return await handleLead(request, env, origin);
+      } catch (e) {
+        return json({ ok: false, error: "server_error" }, 500, origin);
+      }
+    }
+
+    if (path === "/api/leads" && request.method === "GET") {
+      if (request.headers.get("x-admin-password") !== env.ADMIN_PASSWORD) {
+        return unauthorized(origin);
+      }
+      try {
+        return json({ ok: true, leads: await listLeads(env) }, 200, origin);
+      } catch (e) {
+        return json({ ok: false, error: String(e) }, 500, origin);
+      }
+    }
+
     // ---------- Static assets (everything else) ----------
     const res = await env.ASSETS.fetch(request);
-    if (res.status === 404 && path.endsWith("/admin")) {
-      // convenience: /admin redirect handled via static dir
-    }
-    return res;
+    return withAbsoluteMeta(res, url);
   },
 };

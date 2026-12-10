@@ -7,3 +7,12 @@ docs
 .assetsignore
 *.wrangler
 dev-worker*.js
+# Không public file nội bộ, bản nháp và bản sao lưu
+*gvgh*
+*.bak
+*.old2
+*.tru-prep
+.frag-*
+worker.mjs
+wrangler.toml
+README_PLACEHOLDER

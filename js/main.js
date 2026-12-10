@@ -1,6 +1,6 @@
 /* =========================================================
-   KHAI THINH — main.js (Redesigned)
-   Bilingual switching, hero slider, mobile nav
+   KHẢI THỊNH — main.js
+   Song ngữ VI/EN, menu mobile, nút lên đầu trang
    ========================================================= */
 
 (function () {
@@ -9,38 +9,40 @@
   var STORAGE_KEY = "kt-lang";
 
   /* ---------- Language switching ---------- */
-  var lang = localStorage.getItem(STORAGE_KEY) || "vi";
+  var lang = "vi";
+  try { lang = localStorage.getItem(STORAGE_KEY) || "vi"; } catch (e) {}
   var langToggle = document.getElementById("langToggle");
   var langLabel = document.getElementById("langLabel");
   var langFlag = document.getElementById("langFlag");
 
   function applyLang(current) {
-    var elements = document.querySelectorAll("[data-vi], [data-en]");
-    elements.forEach(function (el) {
+    document.querySelectorAll("[data-vi], [data-en]").forEach(function (el) {
       var vi = el.getAttribute("data-vi");
       var en = el.getAttribute("data-en");
-      if (vi !== null && en !== null) {
-        // For elements with child nodes, use innerHTML carefully
-        if (el.children.length > 0 && el.querySelector('svg, img') === null) {
-          el.textContent = current === "vi" ? vi : en;
-        } else if (el.querySelector('svg') || el.querySelector('img')) {
-          // Has icons/images, try to update text nodes
-          var textNodes = [];
-          for (var i = 0; i < el.childNodes.length; i++) {
-            if (el.childNodes[i].nodeType === 3 && el.childNodes[i].textContent.trim()) {
-              textNodes.push(el.childNodes[i]);
-            }
+      if (vi === null || en === null) return;
+      var text = current === "vi" ? vi : en;
+      if (el.querySelector("svg, img")) {
+        // Có icon/ảnh bên trong: chỉ thay text node đầu tiên, giữ nguyên icon.
+        for (var i = 0; i < el.childNodes.length; i++) {
+          var node = el.childNodes[i];
+          if (node.nodeType === 3 && node.textContent.trim()) {
+            node.textContent = text + " ";
+            return;
           }
-          if (textNodes.length > 0) {
-            textNodes[0].textContent = current === "vi" ? vi : en;
-          } else {
-            el.setAttribute('data-' + current, current === "vi" ? vi : en);
-          }
-        } else {
-          el.innerHTML = current === "vi" ? vi : en;
         }
+      } else if (el.children.length > 0) {
+        el.textContent = text;
+      } else {
+        el.innerHTML = text;
       }
     });
+
+    // Placeholder của ô nhập liệu
+    document.querySelectorAll("[data-vi-ph], [data-en-ph]").forEach(function (el) {
+      var ph = el.getAttribute(current === "vi" ? "data-vi-ph" : "data-en-ph");
+      if (ph !== null) el.setAttribute("placeholder", ph);
+    });
+
     document.documentElement.lang = current;
     if (langLabel) langLabel.textContent = current === "vi" ? "EN" : "VI";
     if (langFlag) langFlag.textContent = current === "vi" ? "🇬🇧" : "🇻🇳";
@@ -52,7 +54,7 @@
   if (langToggle) {
     langToggle.addEventListener("click", function () {
       lang = lang === "vi" ? "en" : "vi";
-      localStorage.setItem(STORAGE_KEY, lang);
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
       applyLang(lang);
     });
   }
@@ -62,153 +64,52 @@
   /* ---------- Mobile navigation ---------- */
   var navToggle = document.getElementById("navToggle");
   var mainNav = document.getElementById("mainNav");
+  var header = document.getElementById("header");
+
+  function setNav(open) {
+    if (!navToggle || !mainNav) return;
+    navToggle.classList.toggle("open", open);
+    mainNav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
 
   if (navToggle && mainNav) {
     navToggle.addEventListener("click", function () {
-      navToggle.classList.toggle("open");
-      mainNav.classList.toggle("open");
+      setNav(!mainNav.classList.contains("open"));
     });
 
-    mainNav.querySelectorAll(".nav-link:not(.has-dropdown)").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navToggle.classList.remove("open");
-        mainNav.classList.remove("open");
-      });
+    // Đóng menu khi chọn một mục
+    mainNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { setNav(false); });
+    });
+
+    // Đóng khi bấm ra ngoài header hoặc nhấn Esc
+    document.addEventListener("click", function (e) {
+      if (mainNav.classList.contains("open") && header && !header.contains(e.target)) setNav(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setNav(false);
+    });
+
+    // Về lại desktop thì reset trạng thái menu
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 1024) setNav(false);
     });
   }
-
-  /* ---------- Hero Slider ---------- */
-  var slides = document.querySelectorAll(".hero-slide");
-  var prevBtn = document.getElementById("prevSlide");
-  var nextBtn = document.getElementById("nextSlide");
-  var dotsContainer = document.getElementById("sliderDots");
-  var currentSlide = 0;
-  var slideInterval;
-
-  if (slides.length > 0 && dotsContainer) {
-    slides.forEach(function (_, index) {
-      var dot = document.createElement("button");
-      dot.className = "slider-dot" + (index === 0 ? " active" : "");
-      dot.setAttribute("aria-label", "Slide " + (index + 1));
-      dot.addEventListener("click", function () {
-        goToSlide(index);
-        resetInterval();
-      });
-      dotsContainer.appendChild(dot);
-    });
-
-    var dots = document.querySelectorAll(".slider-dot");
-
-    function goToSlide(n) {
-      slides[currentSlide].classList.remove("active");
-      dots[currentSlide].classList.remove("active");
-      currentSlide = (n + slides.length) % slides.length;
-      slides[currentSlide].classList.add("active");
-      dots[currentSlide].classList.add("active");
-    }
-
-    function nextSlide() {
-      goToSlide(currentSlide + 1);
-    }
-
-    function prevSlide() {
-      goToSlide(currentSlide - 1);
-    }
-
-    if (nextBtn) nextBtn.addEventListener("click", function () {
-      nextSlide();
-      resetInterval();
-    });
-    if (prevBtn) prevBtn.addEventListener("click", function () {
-      prevSlide();
-      resetInterval();
-    });
-
-    function startInterval() {
-      slideInterval = setInterval(nextSlide, 5000);
-    }
-
-    function resetInterval() {
-      clearInterval(slideInterval);
-      startInterval();
-    }
-
-    startInterval();
-  }
-
-  /* ---------- Smooth scroll for anchor links ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener("click", function (e) {
-      var href = this.getAttribute("href");
-      if (href === "#") return;
-      var target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        var headerHeight = document.querySelector(".site-header") ? document.querySelector(".site-header").offsetHeight : 80;
-        var topBarHeight = document.querySelector(".top-bar") ? document.querySelector(".top-bar").offsetHeight : 0;
-        var totalHeight = headerHeight + topBarHeight;
-        var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - totalHeight;
-        window.scrollTo({
-          top: targetPosition,
-          behavior: "smooth"
-        });
-      }
-    });
-  });
 
   /* ---------- Back to top ---------- */
   var backToTop = document.getElementById("backToTop");
   if (backToTop) {
     window.addEventListener("scroll", function () {
-      if (window.pageYOffset > 300) {
-        backToTop.classList.add("show");
-      } else {
-        backToTop.classList.remove("show");
-      }
-    });
+      backToTop.classList.toggle("show", window.pageYOffset > 300);
+    }, { passive: true });
 
     backToTop.addEventListener("click", function () {
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
   /* ---------- Footer year ---------- */
   var yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear();
-  }
-
-  /* ---------- Brands carousel auto-scroll (optional) ---------- */
-  var brandsCarousel = document.querySelector(".brands-carousel");
-  if (brandsCarousel) {
-    let isDown = false;
-    let startX;
-    let scrollLeft;
-
-    brandsCarousel.addEventListener('mousedown', (e) => {
-      isDown = true;
-      brandsCarousel.style.cursor = 'grabbing';
-      startX = e.pageX - brandsCarousel.offsetLeft;
-      scrollLeft = brandsCarousel.scrollLeft;
-    });
-    brandsCarousel.addEventListener('mouseleave', () => {
-      isDown = false;
-      brandsCarousel.style.cursor = 'grab';
-    });
-    brandsCarousel.addEventListener('mouseup', () => {
-      isDown = false;
-      brandsCarousel.style.cursor = 'grab';
-    });
-    brandsCarousel.addEventListener('mousemove', (e) => {
-      if(!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - brandsCarousel.offsetLeft;
-      const walk = (x - startX) * 2;
-      brandsCarousel.scrollLeft = scrollLeft - walk;
-    });
-  }
-
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();

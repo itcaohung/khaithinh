@@ -2,7 +2,8 @@ name = "khaithinh"
 main = "worker.mjs"
 compatibility_date = "2026-08-02"
 
-assets = { directory = "./", binding = "ASSETS" }
+# run_worker_first: trang chủ và catalogue đi qua worker để đổi thẻ chia sẻ (og:image) thành URL tuyệt đối.
+assets = { directory = "./", binding = "ASSETS", run_worker_first = ["/", "/catalogue*"] }
 
 [[kv_namespaces]]
 binding = "PRICES"
